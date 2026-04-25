@@ -1,0 +1,2091 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دراسة العهد القديم - الأنبياء والأسفار النبوية</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f0e0c;
+    --surface: #1a1814;
+    --surface2: #232018;
+    --surface3: #2d2a20;
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --gold-dim: #7a6530;
+    --amber: #d4823a;
+    --sage: #7a9e7e;
+    --rose: #c07070;
+    --sky: #6a90b0;
+    --lavender: #8878b0;
+    --text: #e8e0d0;
+    --text-dim: #a09880;
+    --text-muted: #6a6050;
+    --border: #3a3428;
+    --border-light: #4a4438;
+    --accent-1: #c9a84c;
+    --accent-2: #d4823a;
+    --accent-3: #7a9e7e;
+    --accent-4: #6a90b0;
+    --accent-5: #8878b0;
+    --accent-6: #c07070;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Cairo', sans-serif;
+    font-size: 16px;
+    line-height: 1.9;
+    min-height: 100vh;
+  }
+
+  /* ===== SIDEBAR NAV ===== */
+  .sidebar {
+    position: fixed;
+    top: 0; right: 0;
+    width: 280px;
+    height: 100vh;
+    background: var(--surface);
+    border-left: 1px solid var(--border);
+    overflow-y: auto;
+    z-index: 200;
+    padding: 0 0 2rem;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .sidebar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    background: var(--surface);
+    z-index: 1;
+  }
+
+  .sidebar-title {
+    font-family: 'Amiri', serif;
+    font-size: 1.1rem;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+    margin: 0;
+  }
+
+  .sidebar-close {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--text-dim);
+    cursor: pointer;
+    padding: 0.3rem;
+    border-radius: 4px;
+    font-size: 1.3rem;
+    line-height: 1;
+    transition: color 0.2s;
+  }
+
+  .sidebar-close:hover { color: var(--gold); }
+
+  /* Collapsible nav sections */
+  .nav-section {
+    padding: 0.2rem 0;
+  }
+
+  .nav-section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.7rem 1.5rem;
+    cursor: pointer;
+    color: var(--text);
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-decoration: none;
+    border-right: 3px solid transparent;
+    transition: all 0.2s;
+    user-select: none;
+    line-height: 1.4;
+  }
+
+  .nav-section-header:hover {
+    color: var(--gold-light);
+    background: var(--surface2);
+    border-right-color: var(--gold);
+  }
+
+  .nav-section-header .nav-arrow {
+    font-size: 0.65rem;
+    color: var(--text-muted);
+    transition: transform 0.25s ease;
+    flex-shrink: 0;
+    margin-right: 0.3rem;
+  }
+
+  .nav-section.open .nav-section-header .nav-arrow {
+    transform: rotate(180deg);
+  }
+
+  .nav-section-body {
+    overflow: hidden;
+    max-height: 0;
+    transition: max-height 0.3s ease;
+  }
+
+  .nav-section.open .nav-section-body {
+    max-height: 500px;
+  }
+
+  .nav-link {
+    display: block;
+    padding: 0.5rem 1.5rem 0.5rem 2.2rem;
+    color: var(--text-dim);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 400;
+    transition: all 0.2s;
+    border-right: 3px solid transparent;
+    line-height: 1.4;
+  }
+
+  .nav-link:hover {
+    color: var(--gold-light);
+    background: var(--surface2);
+    border-right-color: var(--gold-dim);
+  }
+
+  .nav-divider {
+    height: 1px;
+    background: var(--border);
+    margin: 0.3rem 1.5rem;
+  }
+
+  /* ===== HAMBURGER BUTTON ===== */
+  .hamburger {
+    display: none;
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    z-index: 300;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--gold);
+    width: 44px;
+    height: 44px;
+    border-radius: 8px;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.4);
+    transition: background 0.2s;
+  }
+
+  .hamburger:hover { background: var(--surface2); }
+
+  /* ===== OVERLAY ===== */
+  .sidebar-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    z-index: 150;
+    backdrop-filter: blur(2px);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .sidebar-overlay.active {
+    display: block;
+    opacity: 1;
+  }
+
+  /* ===== MAIN CONTENT ===== */
+  .main {
+    margin-right: 280px;
+    min-height: 100vh;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    background: linear-gradient(160deg, #1a1510 0%, #0f0e0c 60%);
+    padding: 5rem 4rem 4rem;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -40px; left: -40px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(201,168,76,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-tag {
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    color: var(--gold-dim);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    font-weight: 600;
+  }
+
+  .hero h1 {
+    font-family: 'Amiri', serif;
+    font-size: 3rem;
+    color: var(--gold-light);
+    line-height: 1.3;
+    margin-bottom: 1rem;
+  }
+
+  .hero p {
+    color: var(--text-dim);
+    max-width: 600px;
+    font-size: 1.05rem;
+  }
+
+  .hero-ornament {
+    font-family: 'Amiri', serif;
+    font-size: 5rem;
+    color: rgba(201,168,76,0.08);
+    position: absolute;
+    left: 4rem;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+
+  /* ===== CHAPTER BLOCKS ===== */
+  .chapter {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .chapter-header {
+    padding: 3rem 4rem 2rem;
+    position: relative;
+  }
+
+  .chapter-number {
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+
+  .chapter-title {
+    font-family: 'Amiri', serif;
+    font-size: 2.2rem;
+    line-height: 1.3;
+    margin-bottom: 0.5rem;
+  }
+
+  .chapter-subtitle {
+    font-size: 0.95rem;
+    color: var(--text-dim);
+  }
+
+  .chapter-stripe {
+    height: 3px;
+    width: 80px;
+    margin: 1rem 0 0;
+    border-radius: 2px;
+  }
+
+  .chapter-body {
+    padding: 0 4rem 3rem;
+  }
+
+  /* Chapter color themes */
+  .ch-1 { --ch: var(--gold); }
+  .ch-2 { --ch: var(--amber); }
+  .ch-3 { --ch: var(--sage); }
+  .ch-4 { --ch: var(--rose); }
+  .ch-5 { --ch: var(--sky); }
+  .ch-6 { --ch: var(--lavender); }
+
+  .chapter-number { color: var(--ch); }
+  .chapter-title { color: var(--ch); }
+  .chapter-stripe { background: var(--ch); }
+
+  /* ===== SECTIONS ===== */
+  .section {
+    margin-bottom: 2.5rem;
+  }
+
+  .section-title {
+    font-family: 'Amiri', serif;
+    font-size: 1.4rem;
+    color: var(--ch);
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .section-title::before {
+    content: '◆';
+    font-size: 0.6rem;
+    opacity: 0.7;
+  }
+
+  .subsection-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text);
+    margin: 1.5rem 0 0.6rem;
+    padding: 0.4rem 0.9rem;
+    border-right: 3px solid var(--ch);
+    background: var(--surface2);
+  }
+
+  .sub-subsection {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--gold-light);
+    margin: 1.2rem 0 0.4rem;
+  }
+
+  p {
+    color: var(--text);
+    margin-bottom: 0.8rem;
+    text-align: justify;
+  }
+
+  /* ===== CARDS ===== */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1rem;
+    margin: 1rem 0;
+  }
+
+  .card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--ch);
+    padding: 1.2rem 1.4rem;
+    border-radius: 2px;
+  }
+
+  .card-title {
+    font-weight: 700;
+    color: var(--ch);
+    margin-bottom: 0.5rem;
+    font-size: 1rem;
+  }
+
+  .card p {
+    font-size: 0.9rem;
+    color: var(--text-dim);
+    margin: 0;
+  }
+
+  /* ===== LISTS ===== */
+  .styled-list {
+    list-style: none;
+    padding: 0;
+    margin: 0.5rem 0 1rem;
+  }
+
+  .styled-list li {
+    padding: 0.5rem 0 0.5rem 0;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+    font-size: 0.95rem;
+    display: flex;
+    gap: 0.7rem;
+    align-items: flex-start;
+    line-height: 1.7;
+  }
+
+  .styled-list li:last-child { border-bottom: none; }
+
+  .styled-list li::before {
+    content: '•';
+    color: var(--ch);
+    font-size: 1.2rem;
+    flex-shrink: 0;
+    margin-top: -0.1rem;
+  }
+
+  .num-list {
+    list-style: none;
+    padding: 0;
+    counter-reset: item;
+    margin: 0.5rem 0 1rem;
+  }
+
+  .num-list li {
+    counter-increment: item;
+    padding: 0.5rem 0 0.5rem 0;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+    font-size: 0.95rem;
+    display: flex;
+    gap: 0.8rem;
+    align-items: flex-start;
+    line-height: 1.7;
+  }
+
+  .num-list li:last-child { border-bottom: none; }
+
+  .num-list li::before {
+    content: counter(item);
+    background: var(--ch);
+    color: #0f0e0c;
+    font-size: 0.75rem;
+    font-weight: 900;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 0.15rem;
+  }
+
+  /* ===== QUOTE/VERSE ===== */
+  .verse-box {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-right: 4px solid var(--ch);
+    padding: 1.2rem 1.4rem;
+    margin: 1rem 0;
+    border-radius: 0 2px 2px 0;
+    font-family: 'Amiri', serif;
+    font-size: 1.05rem;
+    line-height: 2;
+    color: var(--text);
+  }
+
+  .verse-ref {
+    font-size: 0.8rem;
+    color: var(--ch);
+    font-family: 'Cairo', sans-serif;
+    margin-top: 0.5rem;
+    font-weight: 600;
+  }
+
+  /* ===== INFO BOX ===== */
+  .info-box {
+    background: var(--surface2);
+    border: 1px solid var(--border-light);
+    padding: 1.2rem 1.5rem;
+    margin: 1rem 0;
+    border-radius: 2px;
+  }
+
+  .info-box .info-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    font-weight: 700;
+    color: var(--ch);
+    margin-bottom: 0.6rem;
+    text-transform: uppercase;
+  }
+
+  /* ===== TABLE ===== */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+    font-size: 0.9rem;
+  }
+
+  .data-table th {
+    background: var(--surface3);
+    color: var(--ch);
+    padding: 0.7rem 1rem;
+    text-align: right;
+    border: 1px solid var(--border);
+    font-weight: 700;
+  }
+
+  .data-table td {
+    padding: 0.6rem 1rem;
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+    vertical-align: top;
+    line-height: 1.6;
+  }
+
+  .data-table tr:nth-child(even) td {
+    background: rgba(255,255,255,0.02);
+  }
+
+  /* ===== HIGHLIGHT ROW ===== */
+  .key-point {
+    background: rgba(201,168,76,0.05);
+    border: 1px solid var(--border-light);
+    border-right: 4px solid var(--ch);
+    padding: 0.8rem 1.2rem;
+    margin: 0.6rem 0;
+    font-size: 0.95rem;
+    color: var(--text);
+  }
+
+  /* ===== TIMELINE ===== */
+  .timeline {
+    margin: 1rem 0;
+    position: relative;
+    padding-right: 20px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    right: 8px; top: 0; bottom: 0;
+    width: 2px;
+    background: var(--border);
+  }
+
+  .timeline-item {
+    position: relative;
+    padding: 0.8rem 1.5rem 0.8rem 0;
+    margin-bottom: 0.3rem;
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    right: -2px; top: 1.2rem;
+    width: 10px; height: 10px;
+    background: var(--ch);
+    border-radius: 50%;
+    border: 2px solid var(--bg);
+  }
+
+  .timeline-date {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--ch);
+    margin-bottom: 0.2rem;
+  }
+
+  .timeline-content {
+    font-size: 0.92rem;
+    color: var(--text-dim);
+    line-height: 1.6;
+  }
+
+  /* ===== GRID 2-COL ===== */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin: 1rem 0;
+  }
+
+  @media (max-width: 900px) {
+    .grid-2 { grid-template-columns: 1fr; }
+  }
+
+  .col-box {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    padding: 1.2rem;
+    border-radius: 2px;
+  }
+
+  .col-box h4 {
+    color: var(--ch);
+    margin-bottom: 0.7rem;
+    font-size: 0.95rem;
+    font-weight: 700;
+  }
+
+  .col-box ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .col-box ul li {
+    font-size: 0.88rem;
+    color: var(--text-dim);
+    padding: 0.25rem 0;
+    border-bottom: 1px solid var(--border);
+    line-height: 1.5;
+  }
+
+  .col-box ul li:last-child { border-bottom: none; }
+
+  /* ===== BOOK STRUCTURE ===== */
+  .book-parts {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 0.7rem;
+    margin: 1rem 0;
+  }
+
+  .book-part {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    padding: 1rem;
+    border-radius: 2px;
+  }
+
+  .book-part .part-label {
+    font-size: 0.75rem;
+    color: var(--ch);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.3rem;
+  }
+
+  .book-part .part-name {
+    font-size: 0.9rem;
+    color: var(--text);
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+  }
+
+  .book-part .part-ref {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  /* ===== SCROLLBAR ===== */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--border-light); }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 768px) {
+    .sidebar {
+      transform: translateX(100%);
+      box-shadow: -4px 0 30px rgba(0,0,0,0.5);
+    }
+
+    .sidebar.open {
+      transform: translateX(0);
+    }
+
+    .sidebar-close {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hamburger {
+      display: flex;
+    }
+
+    .main { margin-right: 0; }
+    .hero { padding: 4rem 1.5rem 2.5rem; }
+    .chapter-header { padding: 2rem 1.5rem 1.5rem; }
+    .chapter-body { padding: 0 1.5rem 2rem; }
+    .hero h1 { font-size: 2rem; }
+    .cards { grid-template-columns: 1fr; }
+    .hero-ornament { display: none; }
+    .data-table { font-size: 0.8rem; }
+    .data-table th, .data-table td { padding: 0.4rem 0.6rem; }
+  }
+
+  /* ===== SMALL BADGE ===== */
+  .badge {
+    display: inline-block;
+    padding: 0.15rem 0.6rem;
+    background: rgba(201,168,76,0.12);
+    color: var(--ch);
+    font-size: 0.75rem;
+    font-weight: 700;
+    border-radius: 20px;
+    border: 1px solid var(--gold-dim);
+    margin: 0 0.2rem;
+  }
+
+  /* Christ appearances */
+  .christ-item {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 0.8rem;
+    align-items: center;
+    padding: 0.6rem 0.8rem;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.88rem;
+  }
+
+  .christ-item:last-child { border-bottom: none; }
+
+  .christ-ot { color: var(--ch); font-weight: 600; }
+  .christ-desc { color: var(--text); }
+  .christ-nt { color: var(--text-muted); font-size: 0.82rem; }
+
+  .christ-table {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+    margin: 1rem 0;
+  }
+
+  .christ-table-header {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 0.8rem;
+    padding: 0.6rem 0.8rem;
+    background: var(--surface3);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--ch);
+    letter-spacing: 0.05em;
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== OVERLAY ===== -->
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<!-- ===== HAMBURGER ===== -->
+<button class="hamburger" id="hamburgerBtn" aria-label="فتح القائمة">☰</button>
+
+<!-- ===== SIDEBAR ===== -->
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <span class="sidebar-title">📖 الأسفار النبوية</span>
+    <button class="sidebar-close" id="sidebarClose" aria-label="إغلاق القائمة">✕</button>
+  </div>
+
+  <div class="nav-section open">
+    <div class="nav-section-header" onclick="toggleSection(this)">
+      <span>١. النبوة والأنبياء</span>
+      <span class="nav-arrow">▼</span>
+    </div>
+    <div class="nav-section-body">
+      <a href="#how-god-spoke" class="nav-link" onclick="closeSidebarOnMobile()">كيف تكلم الله مع الإنسان</a>
+      <a href="#who-is-prophet" class="nav-link" onclick="closeSidebarOnMobile()">من هو النبي</a>
+      <a href="#prophet-titles" class="nav-link" onclick="closeSidebarOnMobile()">ألقاب الأنبياء</a>
+      <a href="#prophet-roles" class="nav-link" onclick="closeSidebarOnMobile()">الأدوار الرئيسية</a>
+      <a href="#how-god-spoke-prophets" class="nav-link" onclick="closeSidebarOnMobile()">كيف كلم الله الأنبياء</a>
+      <a href="#prophet-types" class="nav-link" onclick="closeSidebarOnMobile()">تقسيم الأنبياء</a>
+      <a href="#prophecy-meaning" class="nav-link" onclick="closeSidebarOnMobile()">معنى النبوة</a>
+    </div>
+  </div>
+  <div class="nav-divider"></div>
+
+  <div class="nav-section">
+    <div class="nav-section-header" onclick="toggleSection(this)">
+      <span>٢. سفر إشعياء</span>
+      <span class="nav-arrow">▼</span>
+    </div>
+    <div class="nav-section-body">
+      <a href="#isaiah-author" class="nav-link" onclick="closeSidebarOnMobile()">كاتب السفر</a>
+      <a href="#isaiah-overview" class="nav-link" onclick="closeSidebarOnMobile()">نظرة عامة</a>
+      <a href="#isaiah-parts" class="nav-link" onclick="closeSidebarOnMobile()">أقسام السفر</a>
+      <a href="#isaiah-key" class="nav-link" onclick="closeSidebarOnMobile()">المحاور الأساسية</a>
+      <a href="#isaiah-christ" class="nav-link" onclick="closeSidebarOnMobile()">المسيح في إشعياء</a>
+    </div>
+  </div>
+  <div class="nav-divider"></div>
+
+  <div class="nav-section">
+    <div class="nav-section-header" onclick="toggleSection(this)">
+      <span>٣. سفر إرميا</span>
+      <span class="nav-arrow">▼</span>
+    </div>
+    <div class="nav-section-body">
+      <a href="#jeremiah-background" class="nav-link" onclick="closeSidebarOnMobile()">الخلفية التاريخية</a>
+      <a href="#jeremiah-author" class="nav-link" onclick="closeSidebarOnMobile()">كاتب السفر</a>
+      <a href="#jeremiah-overview" class="nav-link" onclick="closeSidebarOnMobile()">نظرة عامة</a>
+      <a href="#jeremiah-parts" class="nav-link" onclick="closeSidebarOnMobile()">أقسام السفر</a>
+      <a href="#jeremiah-christ" class="nav-link" onclick="closeSidebarOnMobile()">المسيح في إرميا</a>
+    </div>
+  </div>
+  <div class="nav-divider"></div>
+
+  <div class="nav-section">
+    <div class="nav-section-header" onclick="toggleSection(this)">
+      <span>٤. مراثي إرميا</span>
+      <span class="nav-arrow">▼</span>
+    </div>
+    <div class="nav-section-body">
+      <a href="#lam-name" class="nav-link" onclick="closeSidebarOnMobile()">تسمية السفر</a>
+      <a href="#lam-author" class="nav-link" onclick="closeSidebarOnMobile()">كاتب السفر</a>
+      <a href="#lam-overview" class="nav-link" onclick="closeSidebarOnMobile()">نظرة عامة</a>
+      <a href="#lam-parts" class="nav-link" onclick="closeSidebarOnMobile()">أقسام السفر</a>
+      <a href="#lam-christ" class="nav-link" onclick="closeSidebarOnMobile()">المسيح في المراثي</a>
+    </div>
+  </div>
+  <div class="nav-divider"></div>
+
+  <div class="nav-section">
+    <div class="nav-section-header" onclick="toggleSection(this)">
+      <span>٥. سفر حزقيال</span>
+      <span class="nav-arrow">▼</span>
+    </div>
+    <div class="nav-section-body">
+      <a href="#ezekiel-author" class="nav-link" onclick="closeSidebarOnMobile()">كاتب السفر</a>
+      <a href="#ezekiel-overview" class="nav-link" onclick="closeSidebarOnMobile()">نظرة عامة</a>
+      <a href="#ezekiel-parts" class="nav-link" onclick="closeSidebarOnMobile()">أقسام السفر</a>
+      <a href="#ezekiel-christ" class="nav-link" onclick="closeSidebarOnMobile()">المسيح في حزقيال</a>
+    </div>
+  </div>
+  <div class="nav-divider"></div>
+
+  <div class="nav-section">
+    <div class="nav-section-header" onclick="toggleSection(this)">
+      <span>٦. سفر دانيال</span>
+      <span class="nav-arrow">▼</span>
+    </div>
+    <div class="nav-section-body">
+      <a href="#daniel-author" class="nav-link" onclick="closeSidebarOnMobile()">كاتب السفر</a>
+      <a href="#daniel-overview" class="nav-link" onclick="closeSidebarOnMobile()">نظرة عامة</a>
+      <a href="#daniel-parts" class="nav-link" onclick="closeSidebarOnMobile()">أقسام السفر</a>
+      <a href="#daniel-key" class="nav-link" onclick="closeSidebarOnMobile()">المحاور الأساسية</a>
+      <a href="#daniel-christ" class="nav-link" onclick="closeSidebarOnMobile()">المسيح في دانيال</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== MAIN ===== -->
+<main class="main">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-ornament">✦</div>
+    <div class="hero-tag">الكلية الإكليريكية القبطية الأرثوذكسية بالإسكندرية</div>
+    <h1>الأسفار النبوية في العهد القديم</h1>
+    <p>دراسة شاملة في النبوة والأنبياء وأسفارهم — من إشعياء حتى دانيال — تغطي الفترة من ٨٥٠ ق.م حتى ٤٥٠ ق.م.</p>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════════
+       CHAPTER 1: النبوة والأنبياء
+  ══════════════════════════════════════════════ -->
+  <section class="chapter ch-1" id="prophecy">
+    <div class="chapter-header">
+      <div class="chapter-number">الفصل الأول</div>
+      <h2 class="chapter-title">النبوة والأنبياء</h2>
+      <div class="chapter-stripe"></div>
+    </div>
+
+    <div class="chapter-body">
+
+      <div class="section">
+        <p>خلق الله الإنسان وبداخله ميل طبيعي نحوه، ولكن السقوط أبعده عن خالقه وأعمى بصيرته الروحية فصار عاجزاً عن التعرف على الله ورسائله بمفرده. لهذا احتاج الإنسان تدخلاً إلهياً لكي يستطيع أن يتعرف على الله ورسائله.</p>
+      </div>
+
+      <!-- 1. كيف تكلم الله -->
+      <div class="section" id="how-god-spoke">
+        <div class="section-title">١. كيف تكلم الله مع الإنسان؟</div>
+        <p>يخبرنا الكتاب المقدس عن الكثير من الطرق والوسائل التي تحدث بها الله مع الإنسان، ولكن هناك ثلاث طرق رئيسية تواصل الله بها مع الإنسان في العهد القديم ذُكرت في الآية:</p>
+
+        <div class="verse-box">
+          فَسَأَلَ شَاوُلُ مِنَ الرَّبِّ فَلَمْ يُجِبْهُ الرَّبُّ لَا بِالأَحْلَامِ وَلَا بِالأُورِيمِ وَلَا بِالأَنْبِيَاءِ
+          <div class="verse-ref">(١ صموئيل ٢٨: ٦)</div>
+        </div>
+
+        <div class="cards">
+          <div class="card">
+            <div class="card-title">أ. الأحلام</div>
+            <p>طريقة بسيطة وشخصية — لا تُستخدم في توصيل رسالة عامة للشعب بقدر ما تُستخدم في توصيل رسالة خاصة بشخص معين. وتنقسم إلى: أحلام سمعية وأحلام مرئية.</p>
+          </div>
+          <div class="card">
+            <div class="card-title">ب. الأوريم</div>
+            <p>حجري "الأوريم والتميم" يوضعان في صدرة القضاء الخاصة برئيس الكهنة. معناهما: "الأنوار والكمالات". الطريقة تتم عبر الكاهن — بعكس الأحلام التي تتم بلا وسيط. خاصة بشعب إسرائيل فقط. لم تجب الأحجار إلا إذا جاء الإنسان راغباً في سؤال الرب.</p>
+          </div>
+          <div class="card">
+            <div class="card-title">ج. الأنبياء</div>
+            <p>أكثر الوسائل التي استخدمها الله في حديثه مع شعبه. كان للأنبياء دور هام في حياة شعب بني إسرائيل قديماً — فمنهم القائد الشعبي الكبير كموسى النبي، ومنهم من استشهد لأجل رسالته كإشعياء.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. من هو النبي -->
+      <div class="section" id="who-is-prophet">
+        <div class="section-title">٢. من هو النبي؟</div>
+        <p>النبي هو إنسان له علاقة قوية مع الله، ويتمتع بعشرة حقيقية معه، لذلك يختاره لكي يحمل رسالته إلى من حوله، فيأخذ النبي تلك الرسالة أياً كانت ويعلنها بحسب التدبير الإلهي.</p>
+        <p>النبي لا يقدم رسالته الشخصية أو وجهة نظره الخاصة، بل فقط ما يقوله له الرب. فالنبي إذاً هو "فم الله" اختاره الله لكي يتكلم من خلاله.</p>
+
+        <div class="verse-box">
+          فَقَالَ الرَّبُّ إِلَيَّ: «هَا قَدْ جَعَلْتُ كَلَامِي فِي فَمِكَ»
+          <div class="verse-ref">(إرميا ١: ٩)</div>
+        </div>
+
+        <div class="info-box">
+          <div class="info-label">أول ذِكر لكلمة "نبي" في الكتاب المقدس</div>
+          <p>تذكر كلمة "نبي" للمرة الأولى في سفر التكوين (٢٠: ٧)، ويلقب بها إبراهيم أبو الآباء. قال الله عنه لأبيمالك ملك جرار: «وَالآنَ رُدَّ امْرَأَةَ الرَّجُلِ، فَإِنَّهُ نَبِيٌّ، وَيُصَلِّي لأَجْلِكَ فَتَحْيَا.» هذا اللقب يدل على الصلة الوثيقة بين الله وإبراهيم.</p>
+        </div>
+
+        <p>النبي هو الذي يكشف له الله أسراره التي يريد أن يعلنها للبشرية. ويؤكد إرميا النبي بالروح أن الأنبياء يقفون في حضرة الله، أو في مجلسه السماوي، ويسمعون كلامه ومشورته الإلهية التي يريد أن يعلنها للبشرية.</p>
+        <div class="verse-box">
+          «وَلَوْ وَقَفُوا فِي مَجْلِسِي لأَخْبَرُوا شَعْبِي بِكَلَامِي وَرَدُّوهُمْ عَنْ طَرِيقِهِمِ الرَّدِيءِ وَعَنْ شَرِّ أَعْمَالِهِمِ»
+          <div class="verse-ref">(إرميا ٢٣: ٢٢)</div>
+        </div>
+      </div>
+
+      <!-- 3. ألقاب الأنبياء -->
+      <div class="section" id="prophet-titles">
+        <div class="section-title">٣. ألقاب الأنبياء</div>
+
+        <div class="subsection-title">أ. عبد الرب</div>
+        <p>كان العبد ملكاً لسيده وخاضعاً له ومنفذاً لإرادته. لقّب الأنبياء بهذا اللقب في الكتاب المقدس لأنهم كانوا ملكاً لله ربهم وسيدهم ومالكهم ومرسلهم والهم، وخاضعين له ومنفذين لإرادته وحاملين لرسائله ولإعلاناته الإلهية. كانت غايتهم هى تنفيذ وإتمام ما يكلفهم به، فلم يعودوا ملكاً لأنفسهم بل صاروا لله الذي اختارهم له.</p>
+        <div class="key-point">مثال: «مُوسَى عَبْدُ الرَّبِّ» (تثنية ٣٤: ٥) — تكررت هذه العبارة ٧٠ مرة</div>
+
+        <div class="subsection-title">ب. رجل الله</div>
+        <p>يدل هذا اللقب على الصلة القريبة والوثيقة جداً بين الله والنبي. فرجل الله هو وكيل الله وممثله الشخصي والمتحدث باسمه والمعلن لإرادته. لقب تكريم للنبي، استُخدم للإشارة إلى عدد قليل من الأنبياء الذين كانت لهم علاقة متميزة وقريبة جداً من الله وقاموا بأعمال إعجازية أو تنبأوا بنبوات عظيمة.</p>
+        <div class="key-point">أمثلة: موسى النبي المشرع العظيم، وإيليا النبي، وغيرهم من عظماء الأنبياء</div>
+
+        <div class="subsection-title">ج. رائي "رآه"</div>
+        <p>مشتق من الفعل العبري "رئى – ra'a" ويعني "رأى – أدرك – فهم". هو اللقب الأقدم للنبي، ويدل على ما كان يراه النبي من رؤى إلهية سمائية لا يراها غيره من البشر. تكرر هذا اللقب كثيراً في أيام صموئيل النبي الذي كان أعظم الرائين، واستُخدم كلقب لصموئيل النبي وحده سبع مرات.</p>
+        <div class="verse-box">
+          «ثم ذَهَبَ نَحْوَ رَاعِي: لأَنَّهُ كَانَ النَّبِيُّ يُدْعَى سَابِقاً الرَّائِي»
+          <div class="verse-ref">(١صموئيل ٩: ٩)</div>
+        </div>
+
+        <div class="subsection-title">د. رائي "حوزي"</div>
+        <p>مشتق من الفعل العبري "حازَ – hazah" يعني "يرى في رؤيا". ترد أكثر استخدامات هذا اللقب في الشعر، ويعني أيضاً مرنمي الهيكل الذي كانوا بحسب ترتيب داود الملك "الرائين" الذين كانوا في البلاط الملكي والذين تنبأوا أثناء حكم الملوك داود وسليمان ويهوشافاط ومنسى.</p>
+        <div class="key-point">أمثلة: جاد، وعدو، وحناني</div>
+
+        <div class="subsection-title">هـ. النبي</div>
+        <p>اللقب الأكثر استخداماً في العهد القديم والجديد. تكرر في الكتاب المقدس كله أكثر من <strong>٥١٧ مرة</strong>، منها حوالي ٣٩٧ مرة في العهد القديم وأكثر من ١٥٧ مرة في العهد الجديد.</p>
+
+        <div class="subsection-title">و. رسول</div>
+        <p>لقب عام يطلق على الأنبياء، يشير إلى طبيعة عمل النبي — رسول من الله ومتحدث بإسمه. النبي حين يتقبل إرسالية الله يصرخ كما فعل إشعياء النبي: «هَأَنَذَا أَرْسِلْنِي» (إشعياء ٦: ٨). وإدراك النبي لحقيقة أنه مُرسَل من قِبَل الله تجعله يُلقي اتكاله بالتمام عليه، فلا يفكر في شيء سوى توصيل الرسالة.</p>
+      </div>
+
+      <!-- 4. الأدوار الرئيسية -->
+      <div class="section" id="prophet-roles">
+        <div class="section-title">٤. الأدوار الرئيسية للنبي</div>
+        <ol class="num-list">
+          <li>تقديم الشريعة</li>
+          <li>نقل رسالة الله للشعب</li>
+          <li>تعليم الشعب</li>
+          <li>إجابة أسئلة الشعب</li>
+          <li>الوساطة بين الله والشعب</li>
+          <li>رعاية الشعب</li>
+          <li>الحديث عن المسيا القادم</li>
+        </ol>
+      </div>
+
+      <!-- 5. كيف كلم الله الأنبياء -->
+      <div class="section" id="how-god-spoke-prophets">
+        <div class="section-title">٥. كيف كلم الله الأنبياء؟</div>
+        <p>لا نجد شكلاً واحداً معيناً أو قالباً معيناً يستخدمه الله لتوصيل الرسالة، كما يقول القديس بولس الرسول:</p>
+        <div class="verse-box">
+          «قَدْ كَلَّمَ اللهُ الآبَاءَ بِالأَنْبِيَاءِ، بَعْدَمَا، بِأَنْوَاعٍ وَطُرُقٍ كَثِيرَةٍ»
+          <div class="verse-ref">(عبرانيين ١: ١)</div>
+        </div>
+        <p>يذكر الكتاب المقدس ثلاث طرق رئيسية استخدمها الله لتوصيل رسائله:</p>
+        <div class="verse-box">
+          «وَكَلَّمْتُ الأَنْبِيَاءَ، وَكَثَّرْتُ الرُّؤَى، وَبِيَدِ الأَنْبِيَاءِ مَثَّلْتُ أَمْثَالاً»
+          <div class="verse-ref">(هوشع ١٢: ١٠)</div>
+        </div>
+
+        <div class="cards">
+          <div class="card">
+            <div class="card-title">أ. الكلام المباشر</div>
+            <p>الشكل الغالب الذي اتخذته الرسائل النبوية. كان الله يوحي للنبي بالرسالة فيعلنها مباشرة للناس. عادةً ما تحتوي على عبارات مثل "هكذا يقول رب الجنود" أو "هكذا يقول قدوس إسرائيل". كثيراً ما استهل الأنبياء كلامهم قائلين: "اسمعوا كلام الرب".</p>
+          </div>
+          <div class="card">
+            <div class="card-title">ب. الرؤى النبوية</div>
+            <p>بينما يرى الناس الأحلام وهم نائمون، تكون الرؤيا والإنسان مستيقظ — يرى النبي الرؤيا وهو مفتوح العينين وفي حالة وعي وإدراك كامل. أشهر من أوحى إليهم برؤى: إشعياء، حزقيال، دانيال، وزكريا.</p>
+          </div>
+          <div class="card">
+            <div class="card-title">ج. الأمثال</div>
+            <p>كثيراً ما استخدم الوحي الإلهي الأمثال والتشبيهات لتوصيل الرسالة. وتنقسم إلى نوعين: <strong>شفوية</strong> (يقدمها النبي ويشرحها دون تمثيل) و<strong>فعلية</strong> (يقوم النبي بتصرفات وأفعال أمره الله بفعلها لتوصيل رسالة، فتتحول حياته الشخصية إلى درس).</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6. تقسيم الأنبياء -->
+      <div class="section" id="prophet-types">
+        <div class="section-title">٦. تقسيم الأنبياء</div>
+
+        <div class="subsection-title">أولاً: من جهة كتابة الأسفار المقدسة</div>
+        <div class="grid-2">
+          <div class="col-box">
+            <h4>أنبياء كتبوا أسفاراً مقدسة</h4>
+            <ul><li>إشعياء</li><li>عاموس</li><li>يوئيل</li></ul>
+          </div>
+          <div class="col-box">
+            <h4>أنبياء لم يكتبوا أسفاراً مقدسة</h4>
+            <ul><li>إيليا</li><li>اليشع</li><li>جاد</li></ul>
+          </div>
+        </div>
+
+        <div class="subsection-title">ثانياً: من جهة اتجاه النبوة</div>
+        <div class="grid-2">
+          <div class="col-box">
+            <h4>أنبياء مملكة إسرائيل</h4>
+            <ul><li>يونان</li><li>هوشع</li><li>عاموس</li></ul>
+          </div>
+          <div class="col-box">
+            <h4>أنبياء مملكة يهوذا</h4>
+            <ul><li>إرميا</li><li>صفنيا</li><li>ناحوم</li></ul>
+          </div>
+        </div>
+        <p style="font-size:0.9rem; color: var(--text-muted); margin-top:0.5rem;">ملاحظة: لم يمنع ذلك بعض الأنبياء من أن يكون له دور في المملكة الأخرى، أو حتى للأمم الوثنية.</p>
+
+        <div class="subsection-title">ثالثاً: من جهة التاريخ (بالنسبة لسبي يهوذا)</div>
+        <div class="cards">
+          <div class="card">
+            <div class="card-title">أنبياء قبل السبي</div>
+            <p>ارتكزت رسالتهم على الإنذار والتحذير. مثل: إرميا، إشعياء، ميخا.</p>
+          </div>
+          <div class="card">
+            <div class="card-title">أنبياء السبي</div>
+            <p>ارتكزت رسالتهم على التعزية والرجاء. وهم: دانيال وحزقيال.</p>
+          </div>
+          <div class="card">
+            <div class="card-title">أنبياء العودة من السبي</div>
+            <p>ارتكزت رسالتهم على التشجيع والنهضة. وهم: حجي، زكريا، مالخي.</p>
+          </div>
+        </div>
+
+        <div class="subsection-title">رابعاً: تقسيم آخر تفصيلي</div>
+        <table class="data-table">
+          <thead>
+            <tr><th>المجموعة</th><th>الأنبياء</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>أنبياء مملكة إسرائيل قبل السبي</td><td>يونان – عاموس – هوشع</td></tr>
+            <tr><td>أنبياء مملكة يهوذا قبل سبي آشور</td><td>ميخا – إشعياء – يوئيل</td></tr>
+            <tr><td>أنبياء مملكة يهوذا قبل سبي بابل</td><td>ناحوم – صفنيا – حبقوق</td></tr>
+            <tr><td>أنبياء أثناء السبي</td><td>دانيال – حزقيال – إرميا – باروخ</td></tr>
+            <tr><td>أنبياء بعد السبي</td><td>حجي – زكريا – مالخي</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 7. النقاط المحورية -->
+      <div class="section">
+        <div class="section-title">٧. أهم النقاط التي تركزت فيها رسالة الأنبياء وإعلاناتهم</div>
+        <ul class="styled-list">
+          <li>عبادة الله وحده ومحبته من كل القلب والفكر</li>
+          <li>حفظ وصايا الله وشريعته وناموسه</li>
+          <li>حب الله الأبدي وتدبير الفداء</li>
+        </ul>
+      </div>
+
+      <!-- 8. سمات النص النبوي -->
+      <div class="section">
+        <div class="section-title">٨. سمات النص النبوي</div>
+        <ol class="num-list">
+          <li>إعلان مشيئة الله والنبي هو الوسيط</li>
+          <li>النبوة لها معنى واضح ومعروف للشعب في وقته</li>
+          <li>الخلفية التاريخية هامة جداً</li>
+          <li>تعدد البعد الزمني للنبوة</li>
+          <li>أغلبيتها كُتبت بصيغة شعرية</li>
+        </ol>
+      </div>
+
+      <!-- 9. معنى النبوة -->
+      <div class="section" id="prophecy-meaning">
+        <div class="section-title">٩. معنى النبوة</div>
+        <div class="cards">
+          <div class="card">
+            <div class="card-title">المعنى اللغوي</div>
+            <p>تحمل أخباراً عما سيحدث في المستقبل</p>
+          </div>
+          <div class="card">
+            <div class="card-title">المعنى العملي</div>
+            <p>تحمل رسالة تعزية – رسالة تحذير – رسالة تعليم</p>
+          </div>
+          <div class="card">
+            <div class="card-title">المعنى الروحي</div>
+            <p>تحمل رسالة شخصية</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 10. الفترة الزمنية -->
+      <div class="section">
+        <div class="section-title">١٠. الفترة الزمنية التي تغطيها أسفار الأنبياء الكبار والصغار</div>
+        <div class="key-point" style="font-size: 1.05rem; text-align: center; padding: 1.2rem;">
+          منذ عام <strong>٨٥٠ ق.م.</strong> حتى عام <strong>٤٥٠ ق.م.</strong> — أي حوالي مدة <strong>٤٠٠ سنة</strong>
+        </div>
+      </div>
+
+    </div><!-- end chapter-body -->
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════
+       CHAPTER 2: سفر إشعياء
+  ══════════════════════════════════════════════ -->
+  <section class="chapter ch-2" id="isaiah">
+    <div class="chapter-header">
+      <div class="chapter-number">الفصل الثاني</div>
+      <h2 class="chapter-title">سفر إشعياء</h2>
+      <p class="chapter-subtitle">«الإنجيل الخامس» — "النبي الإنجيلي"</p>
+      <div class="chapter-stripe"></div>
+    </div>
+
+    <div class="chapter-body">
+      <p>تُدعى الأسفار من إشعياء حتى مالخي "أسفاراً نبوية". هذا لا يعني أن النبوة قد بدأت بإشعياء، إنما وُجدت منذ بداية ظهور موسى النبي كأول قائد لشعب إسرائيل. وكان بعض الآباء يرون أن النبوة تمتد منذ بدء الحياة البشرية، فيحسبون آدم نفسه نبياً.</p>
+      <p>الأسفار النبوية لا تقف عند عرض النبوات وإنما ضمّت تاريخاً ونواميس وحكمة وشعراً.</p>
+
+      <div class="info-box">
+        <div class="info-label">الخط الواضح في كل كتابات الأنبياء</div>
+        <ol class="num-list">
+          <li>التوبة والرجوع إلى الله بالقلب لا بالممارسات الشكلية هو طريق علاج للمشاكل الداخلية والخارجية، الاجتماعية والسياسية والروحية.</li>
+          <li>فضح الأخطاء خاصة التي ترتكبها القيادات الدينية والمدنية — لا للتشهير بهم وإنما لطلب العلاج الروحي الحق.</li>
+          <li>التنبوء عن أحداث محلية مستقبلية قريبة لتأكد تأديب الرب لهم بسبب فسادهم وعدم الثقة فيه، أو لتأكيد رحمته بسبب توبتهم، مثل السبي والرجوع منه.</li>
+          <li>التنبوء عن أحداث مستقبلية بعيدة مركزها مجيء المسيا المخلص، الذي يُقيم مظلة داود الساقطة، ويُقيم مملكة روحية تضم الشعوب والأمم.</li>
+          <li>الله وحده هو المخلص... والخلاص هو الموضوع الأوحد الذي يلزم أن يشغل فكر الكل.</li>
+        </ol>
+      </div>
+
+      <!-- كاتب السفر -->
+      <div class="section" id="isaiah-author">
+        <div class="section-title">أولاً: كاتب السفر</div>
+        <ul class="styled-list">
+          <li>كاتب السفر هو إشعياء النبي. نشأ إشعياء في وسط العائلة المالكة. والده هو آموص أخو الملك أمصيا.</li>
+          <li>بدأ نبوته حوالي عام ٧٤٠ ق.م. بعد موت عزيا الملك، واستمر عمله النبوي حتى وفاة حزقيا الملك — أي ظل عمله النبوي حوالي <strong>٤٠ سنة</strong>.</li>
+          <li>استُشهد بالنشر بالمنشار أيام منسى الملك.</li>
+          <li>عاصر إشعياء النبي ثلاثة أنبياء هم: عاموس، وهوشع، وميخا النبي.</li>
+          <li>معنى اسم إشعياء: <strong>"الله يخلص"</strong></li>
+          <li>نشأ في أورشليم وعمل فيها. تزوج من "النبية" — لا لممارستها النبوة وإنما لمشاركتها رجلها جهاده الروحي.</li>
+          <li>أنجب ابنين حملا أسمين رمزيين: "شآر ياشوب" معناه "البقية سترجع"، و"مهير شالل حاش بز" معناه "عجل النهب، أسرع الغنيمة".</li>
+          <li>نشأ — كأحد أعظم العائلة الملكية — في أورشليم، في جو أرستقراطي. جالس الملوك ويصادقهم ويقدم لهم المشورة الصالحة. كان نبياً في مملكة يهوذا.</li>
+          <li>باشر عمله النبوي في السنة التي مات فيها عزيا ملك يهوذا (٧٤٧ أو ٧٣٣ ق.م.)، واستمر حتى وفاة حزقيا (٦٩٨ أو ٦٩١ ق.م.).</li>
+          <li>تمتع إشعياء بتجربة روحية عميقة في وقت طغت فيه الشكلية في العبادة على حياة القادة والشعب.</li>
+          <li>استخدم أشعياء بروح الله القدوس كل قدرته الأدبية الفائقة وبلاغة أسلوبه وغنى أفكاره. يذكر القديس جيروم عن لغة هذا السفر: «يستحيل على أية ترجمة للسفر إلى لغة أخرى أن تحتفظ بزهرة هذا الطابع دون ضرر».</li>
+        </ul>
+      </div>
+
+      <!-- نظرة عامة -->
+      <div class="section" id="isaiah-overview">
+        <div class="section-title">ثانياً: نظرة عامة على السفر</div>
+        <div class="key-point">
+          يمكن تلخيص سفر أشعياء في هذه الجملة: «الله القدوس دين الخطية التي أفسدت البشرية تماماً فسقط العالم كله تحت الدينونة، وقد حمل مخلصنا الدينونة في جسده ليُقيم فينا قديسين نتمجد معه».
+        </div>
+        <p>يُعدّ إشعياء "النبي الإنجيلي"، ويُعدّ سفره "إنجيل إشعياء" أو "الإنجيل الخامس". من يقرأه يظن أنه أمام أحد أسفار العهد الجديد. يقول القديس جيروم: «إني أتمثل في سفر إشعياء إنجيلياً يصف حياة يسوع المسيح، فضلاً عن كونه نبياً يتكلم عن الأمور الآتية».</p>
+
+        <div class="subsection-title">وسائل تسليم النبوة (ثلاث وسائل)</div>
+        <ol class="num-list">
+          <li><strong>الكرازة العلنية</strong> في الهواء الطلق من أجل توبة الجميع.</li>
+          <li><strong>العمل الرمزي</strong>: جاء في (إشعياء ٢٠: ٣-٢) أنه صار علامة وأعجوبة، فقد سار حافي القدمين عارياً لمدة ٣ سنوات ليؤكد ليهوذا سبيه وتسليمه للعبودية.</li>
+          <li><strong>الكتابة</strong>: بإعلان واضح في مكان عام مثل الهيكل للتحذير.</li>
+        </ol>
+      </div>
+
+      <!-- أقسام السفر -->
+      <div class="section" id="isaiah-parts">
+        <div class="section-title">ثالثاً: أقسام السفر</div>
+
+        <div class="grid-2">
+          <div class="col-box">
+            <h4>القسم الأول (ص ١-٣٩)</h4>
+            <ul>
+              <li>القدوس المؤدِّب</li>
+              <li>نبوات عن يهوذا (ص ١-١٢)</li>
+              <li>نبوات عن الأمم (ص ١٣-٢٥)</li>
+              <li>قضاء الله وأحكامه (ص ٢٦-٣٥)</li>
+              <li>تحقق النبوات (ص ٣٦-٣٩)</li>
+            </ul>
+          </div>
+          <div class="col-box">
+            <h4>القسم الثاني (ص ٤٠-٦٦)</h4>
+            <ul>
+              <li>القدوس واهب النصرة (٤٠-٤٤) ← إسرائيل الجديدة</li>
+              <li>علاج مشكلة الخطية (ص ٤٣-٥٥)</li>
+              <li>التجديد الإلهي (ص ٥٤-٦٦) ← عصر المسيا</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="subsection-title">تفصيل القسم الأول (ص ١-٣٩)</div>
+        <table class="data-table">
+          <thead><tr><th>الأصحاح</th><th>الموضوع</th></tr></thead>
+          <tbody>
+            <tr><td>ص ١</td><td>المحاكمة الكبرى</td></tr>
+            <tr><td>ص ٢</td><td>أسباب رفض يهوذا (الخطايا)</td></tr>
+            <tr><td>ص ٣</td><td>العقوبة الإلهية</td></tr>
+            <tr><td>ص ٤</td><td>العلاج (المسيح / حزقيا)</td></tr>
+            <tr><td>ص ٥</td><td>نشيد الكرمة</td></tr>
+            <tr><td>ص ٦</td><td>رؤيا العرش الإلهي (وفاة عزيا)</td></tr>
+            <tr><td>ص ٧</td><td>لقاء آحاز — الوعد بهزيمة إسرائيل ويهوذا من آشور</td></tr>
+            <tr><td>ص ٨</td><td>الوعد بمخلص (حزقيا / المسيح)</td></tr>
+            <tr><td>ص ٩</td><td>التأكيد على الوعد بمخلص — تسبحة</td></tr>
+            <tr><td>ص ١٠</td><td>الوعد بعقاب آشور لاحقاً</td></tr>
+            <tr><td>ص ١٣-٢٥</td><td>نبوات ضد الأمم: بابل، موآب، إسرائيل وآرام، كوش، مصر، صور وصيدا وغيرهم</td></tr>
+            <tr><td>ص ٢٦-٣٥</td><td>أحكام الله — "في ذلك اليوم"</td></tr>
+            <tr><td>ص ٣٦-٣٩</td><td>خلاص يهوذا من أشور — صلاة حزقيا وشفاؤه — زيارة وفد بابل</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- المحاور الأساسية -->
+      <div class="section" id="isaiah-key">
+        <div class="section-title">رابعاً: المحاور الأساسية للسفر</div>
+
+        <div class="key-point">
+          <strong>الكلمة المحورية للسفر:</strong> الخلاص — محور السفر هو خلاص العالم من خلال المسيا وعمله الفدائي.
+        </div>
+
+        <div class="subsection-title">الآية المحورية (إشعياء ٩: ٦-٧)</div>
+        <div class="verse-box">
+          «لأَنَّهُ يُولَدُ لَنَا وَلَدٌ وَنُعْطَى ابْناً وَتَكُونُ الرِّيَاسَةُ عَلَى كَتِفِهِ وَيُدْعَى اسْمُهُ عَجِيباً مُشِيراً إِلهاً قَدِيراً أَبَاً أَبَدِيّاً رَئِيسَ السَّلاَمِ. لِنُمُوِّ رِيَاسَتِهِ وَالسَّلاَمِ لاَ نِهَايَةَ عَلَى كُرْسِيِّ دَاوُدَ وَعَلَى مَمْلَكَتِهِ لِيُثَبِّتَهَا وَيُعَضُدَهَا بِالْحَقِّ وَالْبِرِّ مِنَ الآنَ إِلَى الأَبَدِ. غَيْرَةُ رَبِّ الْجُنُودِ تَصْنَعُ هَذَا»
+          <div class="verse-ref">(إشعياء ٩: ٦-٧)</div>
+        </div>
+
+        <div class="verse-box">
+          «كُلُّنَا كَغَنَمٍ ضَلَلْنَا. كُلُّ وَاحِدٍ إِلَى طَرِيقِهِ مِلْنَا. وَالرَّبُّ وَضَعَ عَلَيْهِ إِثْمَ جَمِيعِنَا»
+          <div class="verse-ref">(إشعياء ٥٣: ٦)</div>
+        </div>
+
+        <div class="key-point"><strong>الأصحاح المحوري:</strong> إشعياء ٥٣ — الحديث عن خلاص المسيح على الصليب.</div>
+
+        <div class="subsection-title">السفر في العهد الجديد والليتورجيا</div>
+        <p>اقتبس منه كتّاب العهد الجديد ٤٠ نصاً مباشراً بجانب تلميحات كثيرة. يُقرأ غالباً في طقس باكر من كل أيام الصوم الكبير، وفي صلوات اللقان في خميس العهد وعيد الرسل والغطاس المجيد.</p>
+      </div>
+
+      <!-- المسيح في إشعياء -->
+      <div class="section" id="isaiah-christ">
+        <div class="section-title">خامساً: المسيح في سفر إشعياء</div>
+        <p>سفر إشعياء هو الإنجيل الخامس — أكثر الأسفار التي تنبأت عن مجيء المسيح وعن عمله الخلاصي. يتميز بكثرة النبوات عن السيد المسيح:</p>
+
+        <div class="christ-table">
+          <div class="christ-table-header">
+            <span>إشعياء</span>
+            <span>الموضوع</span>
+            <span>العهد الجديد</span>
+          </div>
+          <div class="christ-item">
+            <span class="christ-ot">٧: ١٤</span>
+            <span class="christ-desc">ميلاده من عذراء</span>
+            <span class="christ-nt">لو ١: ٢٦-٣٤</span>
+          </div>
+          <div class="christ-item">
+            <span class="christ-ot">٩: ١، ٢</span>
+            <span class="christ-desc">خدمته في الجليل</span>
+            <span class="christ-nt">مت ٤: ١٣، ١٤</span>
+          </div>
+          <div class="christ-item">
+            <span class="christ-ot">٩: ٧</span>
+            <span class="christ-desc">وارث عرش داود</span>
+            <span class="christ-nt">لو ١: ٣٢، ٣٣</span>
+          </div>
+          <div class="christ-item">
+            <span class="christ-ot">٤٠: ٣-٥</span>
+            <span class="christ-desc">إعداد الطريق له</span>
+            <span class="christ-nt">يو ١: ١٩-٢٣</span>
+          </div>
+          <div class="christ-item">
+            <span class="christ-ot">٥٠: ٦</span>
+            <span class="christ-desc">ضربه والبصق عليه</span>
+            <span class="christ-nt">مت ٢٦: ٦٧</span>
+          </div>
+          <div class="christ-item">
+            <span class="christ-ot">٥٢: ١٣</span>
+            <span class="christ-desc">يتمجد</span>
+            <span class="christ-nt">في ٢: ٩، ١١</span>
+          </div>
+          <div class="christ-item">
+            <span class="christ-ot">٥٢: ١٣؛ ٥٣: ٥</span>
+            <span class="christ-desc">آلامه</span>
+            <span class="christ-nt">مر ١٤: ١٤-١٩</span>
+          </div>
+          <div class="christ-item">
+            <span class="christ-ot">٥٣: ٥</span>
+            <span class="christ-desc">يغسلنا بالدم</span>
+            <span class="christ-nt">١بط ١: ٢</span>
+          </div>
+          <div class="christ-item">
+            <span class="christ-ot">٥٣: ٤، ٣</span>
+            <span class="christ-desc">مرفوض</span>
+            <span class="christ-nt">يو ١: ١٢، ١٦</span>
+          </div>
+          <div class="christ-item">
+            <span class="christ-ot">٥٣: ٤-٣</span>
+            <span class="christ-desc">يحمل خطايانا وأحزاننا</span>
+            <span class="christ-nt">رو ١: ٦٥؛ ١بط ٢: ٦٥</span>
+          </div>
+          <div class="christ-item">
+            <span class="christ-ot">٥٣: ٦، ٦</span>
+            <span class="christ-desc">كفارة عنا</span>
+            <span class="christ-nt">رو ٥: ٨؛ ٢كو ٥: ٢١</span>
+          </div>
+          <div class="christ-item">
+            <span class="christ-ot">٥٣: ٦-٧</span>
+            <span class="christ-desc">بإرادته حمل تأديبنا فيه</span>
+            <span class="christ-nt">مر ١٤: ٣؛ يو ١٠: ١١</span>
+          </div>
+          <div class="christ-item">
+            <span class="christ-ot">٥٣: ٩</span>
+            <span class="christ-desc">يُدفن في قبر غني</span>
+            <span class="christ-nt">مت ٢٧: ٥٧-٦٠</span>
+          </div>
+          <div class="christ-item">
+            <span class="christ-ot">٥٣: ١١-١١</span>
+            <span class="christ-desc">يخلص المؤمنين به</span>
+            <span class="christ-nt">يو ٣: ١٦</span>
+          </div>
+          <div class="christ-item">
+            <span class="christ-ot">٥٣: ١٢</span>
+            <span class="christ-desc">يموت مع العصاة</span>
+            <span class="christ-nt">مر ١٤: ٢٧؛ لو ٢٢: ٣٧</span>
+          </div>
+          <div class="christ-item">
+            <span class="christ-ot">٦١: ١-٢</span>
+            <span class="christ-desc">يشفي منكسري القلوب</span>
+            <span class="christ-nt">لو ٤: ١٦، ١٩</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════
+       CHAPTER 3: سفر إرميا
+  ══════════════════════════════════════════════ -->
+  <section class="chapter ch-3" id="jeremiah">
+    <div class="chapter-header">
+      <div class="chapter-number">الفصل الثالث</div>
+      <h2 class="chapter-title">سفر إرميا</h2>
+      <p class="chapter-subtitle">الساعة الأخيرة ليهوذا</p>
+      <div class="chapter-stripe"></div>
+    </div>
+
+    <div class="chapter-body">
+      <p>عاش إرمياء النبي في فترة عصيبة. منذ حوالي قرن سقطت مملكة إسرائيل بأسباطها العشرة تحت السبي، وزال مجدها بسبب ما اتسم به ملوكها العتاة من عجرفة وفساد. أما مملكة يهوذا فعوض أن تتعظ بما في إسرائيل، نسيت ما صنعته الخطية بأختها.</p>
+      <p>كان الشعب قد انحرفوا إلى عبادة الأوثان وانحطت أخلاقياتهم. فجاء إرميا يحذّر وينذر، مُعلناً ضرورة التوبة والرجوع إلى الله بكل القلب. <strong>هذا هو مفتاح السفر.</strong></p>
+      <p>هذا السفر في حقيقته هو سفر كل نفس قد مالت في ضعفها إلى تغطية ذاتها بالشكليات في العبادة دون التمتع بعمل الله الخفي والانشغال بالعريس السماوي!</p>
+
+      <!-- الخلفية التاريخية -->
+      <div class="section" id="jeremiah-background">
+        <div class="section-title">الخلفية التاريخية</div>
+
+        <div class="subsection-title">منسى (٦٩٧ – ٦٤٢ ق.م.)</div>
+        <ul class="styled-list">
+          <li>مات حزقيا سنة ٦٩٧ ق.م. وتولى بعده ابنه منسى الذي حكم ٥٥ سنة.</li>
+          <li>كان منسى أشر ملوك يهوذا: بنى المرتفعات والسواري، بنى مذابح للبعل، أقام تماثيل أصنام داخل الهيكل، سجد للنجوم والأفلاك، استخدم الجن والعرافة، أجاز ابنه في النار، وسفك دماء بريئة كثيرة.</li>
+          <li>قام ملك أشور بسبيه إلى بابل، فاتضع منسى أمام الله فأعاده الرب إلى كرسيه. حين عاد قام بعمل إصلاح محدود، إلا أن الشعب ظل بعيداً عن الله.</li>
+          <li>في عهد منسى وُلد إرميا النبي سنة ٦٤٥ ق.م. تقريباً في قرية عناثوث.</li>
+        </ul>
+
+        <div class="subsection-title">أمون (٦٤٢ – ٦٤٠ ق.م.)</div>
+        <ul class="styled-list">
+          <li>ملك لمدة سنتين، وقام بعمل الشر مثل ما كان يفعل منسى قبل توبته، مما جعل إصلاح منسى يفقد أثره تماماً.</li>
+        </ul>
+
+        <div class="subsection-title">يوشيا (٦٣٩ – ٦٠٩ ق.م.)</div>
+        <ul class="styled-list">
+          <li>بدأ يوشيا حكمه سنة ٦٣٩ ق.م. وعمره ٨ سنوات فقط. المملكة خاضعة لنير آشور، عبادة الأوثان منتشرة في كل مكان.</li>
+          <li>في السنة الثانية عشرة لحكمه: بدأ أكبر حملة لتطهير أورشليم من الأصنام وطهّر الهيكل منها.</li>
+          <li>في السنة الثامنة عشرة: اكتُشف سفر الشريعة في الهيكل، فجمع يوشيا الشعب في الهيكل وجدّد العهد الموسوي.</li>
+          <li>بدأ إرميا النبي خدمته في عناثوث في نفس السنة. استلم إرميا أول رسالة إلهية يُعلن فيها الشر القادم من الشمال (السبي).</li>
+          <li>موت يوشيا في موقعة مجدو على يد الفرعون نخو سنة ٦٠٩ ق.م.</li>
+        </ul>
+
+        <div class="subsection-title">ملوك يهوذا الأواخر</div>
+        <table class="data-table">
+          <thead><tr><th>الملك</th><th>المدة</th><th>ملاحظات</th></tr></thead>
+          <tbody>
+            <tr><td>يهوآحاز</td><td>٦٠٩ ق.م. (٣ أشهر)</td><td>ملكه الشعب، عزله فرعون بعد ٣ أشهر وسباه إلى مصر</td></tr>
+            <tr><td>يهوياقيم</td><td>٦٠٩ – ٥٩٨ ق.م.</td><td>عيّنه نخو. كان شريراً. نبوخذنصر حاصر أورشليم وسبى دانيال والثلاثة فتية سنة ٦٠٦ ق.م.</td></tr>
+            <tr><td>يهوياكين</td><td>٥٩٨ ق.م. (٣ أشهر)</td><td>استسلم لنبوخذنصر، سُبي مع ١٠٠٠٠ من اليهود (السبي الثاني)</td></tr>
+            <tr><td>صدقيا الثاني</td><td>٥٩٨ – ٥٨٧ ق.م.</td><td>عيّنه نبوخذنصر. تمرّد عليه. حصار أورشليم. سقوط المدينة سنة ٥٨٧ ق.م.</td></tr>
+          </tbody>
+        </table>
+
+        <div class="subsection-title">مراحل السبي الثلاث</div>
+        <div class="cards">
+          <div class="card">
+            <div class="card-title">السبي الأول: ٦٠٦ ق.م.</div>
+            <p>في أيام الملك يهوياقيم — سُبي دانيال وأصدقاؤه الثلاثة.</p>
+          </div>
+          <div class="card">
+            <div class="card-title">السبي الثاني: ٥٩٧ ق.م.</div>
+            <p>في أيام الملك يهوياكين (السبي العظيم) — سُبي حزقيال النبي ومردخاي.</p>
+          </div>
+          <div class="card">
+            <div class="card-title">السبي الثالث: ٥٨٦ ق.م.</div>
+            <p>بسبب تمرد صدقيا — حوصرت أورشليم وتدمّرت.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- كاتب السفر -->
+      <div class="section" id="jeremiah-author">
+        <div class="section-title">أولاً: كاتب السفر</div>
+        <ul class="styled-list">
+          <li>إرميا بن حلقيا هو كاتب السفر. قام إرميا بإملاء نبوته على تلميذه باروخ، الذي قام بدوره بتدوينها في كتاب (مخطوط مكتوب على لفائف).</li>
+          <li>كلمة "إرميا" تعني: <strong>"يهوه يؤسس أو يثبت"</strong></li>
+          <li>وُلد في منتصف القرن السابع ق.م. في أواخر عصر الملك منسى، من عائلة كهنوتية تقطن في قرية عناثوث في أرض بنيامين.</li>
+          <li>تكرّس إرميا لهذا العمل النبوي قبل ولادته — دُعي بواسطة رؤيا وهو صغير السن. مثل موسى النبي، حاول أن يهرب من الدعوة الإلهية — لا رغبة في التخلي عن الالتزام بل لشعوره بعجزه وقلة خبرته.</li>
+          <li>كان حساساً للغاية، رقيق المشاعر، عاطفياً إلى أبعد الحدود، لكنه قوي لا يعرف الضعف، ولا يتراخى في إعلان الحق مهما كلفه الأمر.</li>
+          <li>دُعي <strong>"أيوب الأنبياء"</strong> — رجل آلام وضيقات.</li>
+          <li>يُلقّبه البعض <strong>"رجل كل الفصول"</strong>. عاش في ظروف متغيرة: بدأ نبوته في عهد يوشيا حيث كان الملك وكل يهوذا في سلام، وانتهت حياته بالرجم في أرض مصر.</li>
+          <li>عاصر إرميا ثلاثة أحداث خطيرة قلبت الموازين: معركة مجدو (٦٠٩ ق.م.)، معركة كركميش (٦٠٥ ق.م.)، وسبي أورشليم بواسطة نبوخذنصر.</li>
+          <li>عاش بتوالٍ لم يتزوج، بأمر إلهي، حتى لا يقاسي أولاده مما سيعاني منه الشعب من جوع وسيف وعار.</li>
+          <li>بدأ خدمته النبوية بعد ٧٦ عاماً من نياحة إشعياء النبي. عاصر النبية خلدة، وحبقوق وصفنيا وحزقيال الكاهن ودانيال وناحوم وعوبديا.</li>
+          <li>ولد إرميا في عهد منسى الملك، وبدأ يتنبأ سنة ٦٢٧ ق.م. في عهد يوشيا، إلى سنة ٥٨٥ ق.م. أي مدة خدمته نحو <strong>٤٧ سنة</strong>. عاصر ملوك: منسى، أمون، يوشيا، يهوآحاز، يهوياقيم، يهوياكين، صدقيا، وجدليا.</li>
+        </ul>
+      </div>
+
+      <!-- نظرة عامة -->
+      <div class="section" id="jeremiah-overview">
+        <div class="section-title">ثانياً: نظرة عامة على السفر</div>
+        <ul class="styled-list">
+          <li>كتب إرميا النبي معظم نبواته في شكل شعر باللغة العبرية، لكن في عبارات بسيطة — على خلاف إشعياء الذي امتاز بفخامة الأسلوب.</li>
+          <li>كان إرميا يترجى أن يدخل بمملكة يهوذا إلى التوبة لكي يتجنب كارثة السبي البابلي.</li>
+          <li>مال إشعياء النبي إلى الحديث بفيض عن تعزيات الله مع لمسات خفية من جهة التوبيخ، أما إرميا النبي فمال إلى التوبيخ بشدة مع فتح باب الرجاء.</li>
+          <li>يعلن قضاء الله وتأديباته خاصة بواسطة السبي، كما يكشف عن مراحم الله وترفقه بإرجاعهم من السبي.</li>
+          <li>يعتبر إرميا أكثر الأنبياء الذين تحدثوا عن القلب. يرى إرميا النبي أن القلب قد صار نجساً بالطبيعة كثمرة للسقوط.</li>
+          <li>يرى البعض أنه سفر موجه للمرتدين الذين نسوا الله. تكررت كلمة "ينسى" أو ما يماثلها ٧١ مرة، وكلمة "مرتد" أو ما يعادلها ١٣ مرة، و"ارجع" ٤٢ مرة. إنه <strong>سفر الدعوة المستمرة للعودة والرجوع إلى حضن الله</strong>.</li>
+          <li><strong>خلاصة السفر:</strong> التوبة والرجوع إلى الله بكونه الطريق الوحيد للخلاص من هذا السبي.</li>
+        </ul>
+      </div>
+
+      <!-- أقسام السفر -->
+      <div class="section" id="jeremiah-parts">
+        <div class="section-title">ثالثاً: أقسام السفر</div>
+        <p>ينقسم سفر إرميا إلى أربعة أقسام رئيسية بالإضافة إلى مقدمة وختام، مرتّبة بطريقة <strong>"موضوعية – تاريخية"</strong>.</p>
+
+        <div class="book-parts">
+          <div class="book-part">
+            <div class="part-label">المقدمة</div>
+            <div class="part-name">السياق التاريخي لخدمة إرميا</div>
+            <div class="part-ref">إر ١: ١-٣</div>
+          </div>
+          <div class="book-part">
+            <div class="part-label">القسم الأول</div>
+            <div class="part-name">السبي قادم من الشمال من بابل</div>
+            <div class="part-ref">إر ٢: ١ – ٢٥: ٣٨</div>
+          </div>
+          <div class="book-part">
+            <div class="part-label">القسم الثاني</div>
+            <div class="part-name">مدة السبي سبعون سنة مع وعد بالعودة</div>
+            <div class="part-ref">إر ٢٦ – ٣٥</div>
+          </div>
+          <div class="book-part">
+            <div class="part-label">القسم الثالث</div>
+            <div class="part-name">رفض الشعب للاستماع لصوت الله</div>
+            <div class="part-ref">إر ٣٦ – ٤٥</div>
+          </div>
+          <div class="book-part">
+            <div class="part-label">القسم الرابع</div>
+            <div class="part-name">قضاء الله على الأمم</div>
+            <div class="part-ref">إر ٤٦ – ٥١</div>
+          </div>
+          <div class="book-part">
+            <div class="part-label">الختام</div>
+            <div class="part-name">خراب أورشليم بتفاصيله التاريخية</div>
+            <div class="part-ref">إر ٥٢</div>
+          </div>
+        </div>
+
+        <div class="info-box">
+          <div class="info-label">تفصيل أقسام السفر</div>
+          <p><strong>القسم الأول (إر ٢-٢٥):</strong> يؤكد أن هناك سبياً آتياً على يهوذا من الشمال من مملكة بابل نتيجة التمادي في الخطية. يُناشد إرميا الشعب أن يقبل قضاء الله العادل عليهم. يغطي هذا القسم الفترة من ٦٢٧ ق.م. إلى سبي يهوياكين سنة ٥٩٧ ق.م.</p>
+          <p><strong>القسم الثاني (إر ٢٦-٣٥):</strong> يتنبأ إرميا بتحديد مدة السبي بسبعين سنة، مع وعد إلهي بالعودة. يحتوي هذا القسم القدر الأكبر من الإشارات النبوية عن السيد المسيح.</p>
+          <p><strong>القسم الثالث (إر ٣٦-٤٥):</strong> يبرز عدم تجاوب الشعب في الإصرار على الخطية. يغطي الفترة من ٦٠٤ ق.م. إلى ٥٨٥ ق.م.</p>
+          <p><strong>القسم الرابع (إر ٤٦-٥١):</strong> قضاء الله على الأمم: مصر، فلسطين، موآب، بني عمون، أدوم، دمشق، قيدار، حاصور، وبابل.</p>
+        </div>
+
+        <div class="subsection-title">إرميا في العهد الجديد</div>
+        <p>أُشير إلى إرميا شخصياً في الإنجيل بحسب معلمنا متى البشير مرتين: عند قتل أطفال بيت لحم (مت ٢: ١٨)، وعندما دخل السيد المسيح الهيكل ووجده كمغارة لصوص (مت ٢١: ١٣). ضم العهد الجديد ٤١ نصاً تحمل تلميحاً لما جاء في سفر إرميا، منها سبعة نصوص مباشرة.</p>
+      </div>
+
+      <!-- المحاور الأساسية -->
+      <div class="section">
+        <div class="section-title">رابعاً: المحاور الأساسية للسفر</div>
+
+        <div class="key-point"><strong>الكلمة المحورية:</strong> الساعة الأخيرة ليهوذا</div>
+        <div class="key-point"><strong>الأصحاح المحوري:</strong> إر ٣١ — في وسط الحديث عن القضاء والدينونة والسبي، يأتي وعد الله بالخلاص من خلال المسيح الآتي ليُؤسس عهداً جديداً.</div>
+
+        <div class="verse-box">
+          «هَا أَيَّامٌ تَأْتِي يَقُولُ الرَّبُّ وَأَقْطَعُ مَعَ بَيْتِ إِسْرَائِيلَ وَمَعَ بَيْتِ يَهُوذَا عَهْداً جَدِيداً... هَذَا هُوَ الْعَهْدُ الَّذِي أَقْطَعُهُ مَعَ بَيْتِ إِسْرَائِيلَ بَعْدَ تِلْكَ الأَيَّامِ يَقُولُ الرَّبُّ: أَجْعَلُ شَرِيعَتِي فِي دَاخِلِهِمْ وَأَكْتُبُهَا عَلَى قُلُوبِهِمْ وَأَكُونُ لَهُمْ إِلهاً وَهُمْ يَكُونُونَ لِي شَعْباً... لأَنِّي أَصْفَحُ عَنْ إِثْمِهِمْ وَلاَ أَذْكُرُ خَطِيَّتَهُمْ بَعْدُ»
+          <div class="verse-ref">(إرميا ٣١: ٣١-٣٤)</div>
+        </div>
+      </div>
+
+      <!-- المسيح في إرميا -->
+      <div class="section" id="jeremiah-christ">
+        <div class="section-title">خامساً: المسيح في سفر إرميا</div>
+        <p>المسيح يظهر في هذا السفر بأنه الراعي الصالح الحقيقي (إر ٢٣: ٥-٨)، كما يظهر كمؤسس للعهد الجديد الذي يرفع اللعنة (إر ٣١).</p>
+        <div class="verse-box">
+          «هَا أَيَّامٌ تَأْتِي يَقُولُ الرَّبُّ أُقِيمُ لِدَاوُدَ غُصْناً بَارّاً وَيَمْلِكُ مَلِكاً وَيَنْجَحُ وَيُجْرِي حُكْماً وَعَدْلاً فِي الأَرْضِ. فِي أَيَّامِهِ يَخْلُصُ يَهُوذَا وَيَسْكُنُ إِسْرَائِيلَ آمِناً وَهَذَا هُوَ اسْمُهُ الَّذِي يَدْعُونَهُ بِهِ: الرَّبُّ بِرُّنَا»
+          <div class="verse-ref">(إرميا ٢٣: ٥-٦)</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════
+       CHAPTER 4: مراثي إرميا
+  ══════════════════════════════════════════════ -->
+  <section class="chapter ch-4" id="lamentations">
+    <div class="chapter-header">
+      <div class="chapter-number">الفصل الرابع</div>
+      <h2 class="chapter-title">سفر مراثي إرميا</h2>
+      <p class="chapter-subtitle">«إِنَّهُ مِنْ إِحْسَانَاتِ الرَّبِّ أَنَّنَا لَمْ نَفْنَ»</p>
+      <div class="chapter-stripe"></div>
+    </div>
+
+    <div class="chapter-body">
+      <p>يُظهر هذا السفر محبة الله الفائقة لكل البشرية، كما يُظهر قداسة الله الذي لا يطيق الخطية مع محبته للخطاة حتى أثناء تأديبه لهم.</p>
+      <p>يُعتبر هذا السفر مصدر تعزية للنفوس الجريحة، تفتح أمامها أبواب السماء. ويحمل هذا السفر صورة نبوية خاصة بالسيد المسيح مخلص العالم الذي يقدم ذاته ذبيحة عن البشرية. هو أيضاً سفر كل مؤمن يحترق بالحب قلبه المنكسر والمخلص مشتهياً خلاص العالم كله.</p>
+      <p>يبدأ السفر بالكشف في مرارة عما حل بالشعب القديم بسبب جحوده للمسيح الذي طالما انتظره الآباء والأنبياء. لكن في منتصف السفر (أصحاح ٣) يلمس النبي مراحم الله التي تشرق مع كل صباح، حيث يتخلى الإنسان عن جحوده ويقبل الإيمان بشمس البر.</p>
+
+      <!-- تسمية السفر -->
+      <div class="section" id="lam-name">
+        <div class="section-title">أولاً: تسمية السفر</div>
+        <p>يُدعى في العبرية <strong>Eikhah (אֵיכָה)</strong>، وتعني "كيف" — وهي الكلمة الأولى في السفر كما في المرثاتين الثانية والرابعة. يوضع عند اليهود مع مجموعة الأسفار التي يطلق عليها بالعبرية الكتوبيم <em>(ketubim)</em>. وجاء في الترجمة السبعينية بعد سفري إرميا وباروخ.</p>
+      </div>
+
+      <!-- كاتب السفر -->
+      <div class="section" id="lam-author">
+        <div class="section-title">ثانياً: كاتب السفر</div>
+        <ul class="styled-list">
+          <li>كاتبه حسب التقليد اليهودي والمسيحي هو إرميا النبي الذي كان يعمل في البلاط الملكي أثناء غزو نبوخذنصر على أورشليم وخراب الهيكل الأول.</li>
+          <li>قيل إن إرميا انسحب إلى كهف خارج باب دمشق حيث كتبه هناك. إلى يومنا هذا يشير المرشدون في السياحة إلى هذا الكهف — يدعى "كهف إرميا".</li>
+          <li>كتبه إرميا النبي بعد حصار أورشليم وسقوطها — كما جاء في الترجمة السبعينية: «حدث أنه بعد أن قُيِّد إسرائيل ودُمِّرت أورشليم، جلس إرميا يبكي وينتحب بهذه المرثاة على أورشليم».</li>
+          <li>كتب إرميا مراثيه كشاهد عيان. كان ذلك في منتصف يوليو حين سقطت المدينة، ومنتصف أغسطس عندما رُقّ الهيكل. كتبها بينما كانت الذكريات لا تزال باقية في ذهنه.</li>
+          <li>يُنسب كل من الترجوم والترجمة السريانية البسيطة السفر لإرميا.</li>
+        </ul>
+      </div>
+
+      <!-- نظرة عامة -->
+      <div class="section" id="lam-overview">
+        <div class="section-title">ثالثاً: نظرة عامة على السفر</div>
+        <ul class="styled-list">
+          <li>كتبه النبي أثناء حزنه على الخراب الذي حلّ بأورشليم والأراضي المقدسة بواسطة الكلدانيين.</li>
+          <li>كان سفر المراثي يُقرأ في التاسع من آب (يوليو/ أغسطس) تذكاراً لخراب أورشليم بواسطة نبوخذنصر. هذا التاريخ عينه يُستخدم أيضاً بكونه يوم خراب هيكل هيرودس على يدي تيطس الروماني عام ٧٠ م.</li>
+          <li>كُتبت هذه المراثي خصيصاً لليهود خلال ثلاثة شهور من السبي البابلي. غايتها ليس مجرد البكاء، وإنما اكتشاف أمرين: ماذا فعل بهم الإصرار على الخطية ومقاومة الأنبياء، والرجاء الحي في الله غافر الخطايا وواهب المجد.</li>
+          <li>مع أن الحديث في معناه الحرفي يشير إلى السبي البابلي، إلا أن كلمة "بابل" لم ترد في السفر — ليُعلن الكاتب أن المراثي لا تحدُث بحدٍّ معين، وإنما تقدم صورة مرة لثمار عدم الإيمان الحي والعصيان ضد الله.</li>
+          <li><strong>جوهر هذا السفر:</strong> أن الله عظيم في أمانته (مراثي ٣: ٢٢-٢٣).</li>
+        </ul>
+
+        <div class="subsection-title">المراثي الخمس وما تقدمه</div>
+        <div class="cards">
+          <div class="card">
+            <div class="card-title">المرثاة الأولى (مرا ١)</div>
+            <p><strong>أورشليم الأرملة الباكية.</strong> صارت أورشليم العظيمة أرملة بلا رجل وبلا أولاد، دموعها لا تجف، ليس لها معزٍّ، قد صار أصدقاؤها أعداء لها. يقول النبي: "بارٌّ هو الرب لأني قد عصيت أمره" (ع ١٨).</div>
+          </div>
+          <div class="card">
+            <div class="card-title">المرثاة الثانية (مرا ٢)</div>
+            <p><strong>أورشليم تحت الغضب.</strong> يكشف عن غضب الله الناري وقد اشتعل بسبب رجاسات ابنة صهيون. لم يعد يذكر الله مدينته ولا مذبحه ولا يقبل عبادتهم. "فعل الرب ما قصد. تمّم قوله الذي عدّ به من أيام القدم" (ع ١٧).</div>
+          </div>
+          <div class="card">
+            <div class="card-title">المرثاة الثالثة (مرا ٣)</div>
+            <p><strong>رجاء وسط الظلمة.</strong> انسحق النبي بانسحاق شعبه لكنه وسط هذا المر تلامس مع محبة الله ومراحمه التي لا تزول. وسط الضيق أدرك النبي أن الله هو نصيبه.</div>
+          </div>
+          <div class="card">
+            <div class="card-title">المرثاة الرابعة (مرا ٤)</div>
+            <p><strong>أورشليم الذهب المكرر.</strong> إن كانت أورشليم (رمز السماء) هي كنز المؤمن فإن الخطية قد أفسدتها. يُعلن في ختامها: «قد تمّ إثمك يا بنت صهيون، لن يعود يُسبيك. سيعاقب إثمك يا بنت أدوم ويعري خطاياك» (ع ٢٢).</div>
+          </div>
+          <div class="card">
+            <div class="card-title">المرثاة الخامسة (مرا ٥)</div>
+            <p><strong>إرميا يشفع في أورشليم.</strong> تمثل صرخة موجهة نحو الله لكي ينظر إلى عارنا وترملنا وما بلغناه من هالك. "أنتَ يا رب إلى الأبد تجلس. كرسيّك إلى دور ودور" (ع ١٩).</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- أقسام السفر - هيكل شعري -->
+      <div class="section" id="lam-parts">
+        <div class="section-title">رابعاً: الهيكل الشعري للسفر</div>
+        <ul class="styled-list">
+          <li>السفر عبارة عن خمس قطع قصائد عبرية شعرية، وُضعت على شكل مأتم. أبيات كل مرثاة مرتبة حسب الحروف الأبجدية العبرية.</li>
+          <li>تتكون كل من المراثي الأولى والثانية والرابعة من <strong>٢٢ آية</strong> مرتبة حسب ترتيب وعدد الحروف الأبجدية العبرية.</li>
+          <li>المرثاة الثالثة تتكون من <strong>٦٦ آية</strong>، كل ثلاثة منها تبدأ بحرف واحد حسب ترتيب الحروف الهجائية العبرية.</li>
+          <li>المرثاة الخامسة وإن كانت تتكون من ٢٢ آية، لكنها لا ترتبط بترتيب الحروف الهجائية، مع أنها قطعة شعرية مشابهة للمراثي الأخرى.</li>
+        </ul>
+
+        <div class="subsection-title">مراثي إرميا في الليتورجيا</div>
+        <p>تبدأ الكنيسة القبطية خدمة الساعة الثانية عشرة من يوم الجمعة العظيمة (إنزال جسد السيد المسيح من الصليب ودفنه) بالتسبيح بجزء من هذه التسبحة. تكشف هذه المراثي عن حزن السيد المسيح المصلوب على العالم كله وعلى كل نفس ترفض الإيمان به.</p>
+      </div>
+
+      <!-- المحاور الأساسية -->
+      <div class="section">
+        <div class="section-title">خامساً: المحاور الأساسية للسفر</div>
+
+        <div class="key-point"><strong>الأصحاح المحوري:</strong> مراثي ٣ — تمثل هذه المرثاة الطويلة قلب المراثي ومركزها، ونقطة تحول من التطلع إلى الألم إلى المخلص الإلهي المتألم حامل آثامنا على الصليب. إنها أنشودة المصلوب محب البشر!</div>
+
+        <div class="verse-box">
+          «إِنَّهُ مِنْ إِحْسَانَاتِ الرَّبِّ أَنَّنَا لَمْ نَفْنَ، لأَنَّ مَرَاحِمَهُ لاَ تَزُولُ. هِيَ جَدِيدَةٌ فِي كُلِّ صَبَاحٍ. كَثِيرَةٌ أَمَانَتُكَ.»
+          <div class="verse-ref">(مراثي ٣: ٢٢-٢٣) — الآية المحورية</div>
+        </div>
+      </div>
+
+      <!-- المسيح في المراثي -->
+      <div class="section" id="lam-christ">
+        <div class="section-title">سادساً: المسيح في سفر مراثي إرميا</div>
+        <p>كان إرميا بعمله هذا يقدم نبوة صادقة لعمل الآب الذي بذل ابنه الوحيد ذبيحة لخلاص العالم. إرميا النبي بفيض آلامه اجتاز المعصرة رمزاً ونبوةً للسيد المسيح.</p>
+
+        <div class="cards">
+          <div class="card">
+            <div class="card-title">١. رجل أوجاع</div>
+            <div class="verse-box" style="font-size:0.9rem; margin-top:0.5rem;">
+              «يُعْطِي خَدَّهُ لِضَارِبِهِ. يَشْبَعُ عَاراً»
+              <div class="verse-ref">(مراثي ٣: ٣٠)</div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title">٢. هو نصيب النفس البشرية</div>
+            <div class="verse-box" style="font-size:0.9rem; margin-top:0.5rem;">
+              «نَصِيبِي هُوَ الرَّبُّ قَالَتْ نَفْسِي، مِنْ أَجْلِ ذَلِكَ أَرْجُوهُ. طَيِّبٌ هُوَ الرَّبُّ لِلَّذِينَ يَتَرَجَّوْنَهُ، لِلنَّفْسِ الَّتِي تَطْلُبُهُ»
+              <div class="verse-ref">(مراثي ٣: ٢٤-٢٥)</div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title">٣. هو الشفيع عن البشرية المحطمة</div>
+            <div class="verse-box" style="font-size:0.9rem; margin-top:0.5rem;">
+              «تَسْكُبُ عَيْنَايَ يَنَابِيعَ مَاءٍ عَلَى حَطَمِ بِنْتِ شَعْبِي. تَسْكُبُ عَيْنِي وَلاَ تَكُفُّ بِلاَ انْقِطَاعٍ»
+              <div class="verse-ref">(مراثي ٣: ٤٨-٤٩)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════
+       CHAPTER 5: سفر حزقيال
+  ══════════════════════════════════════════════ -->
+  <section class="chapter ch-5" id="ezekiel">
+    <div class="chapter-header">
+      <div class="chapter-number">الفصل الخامس</div>
+      <h2 class="chapter-title">سفر حزقيال</h2>
+      <p class="chapter-subtitle">الكلمة المحورية: عودة إسرائيل</p>
+      <div class="chapter-stripe"></div>
+    </div>
+
+    <div class="chapter-body">
+      <p>لقد كان إرميا النبي آخر الأنبياء في أورشليم قبل السبي... عاصر السبي، لكنه لم يذهب معهم إلى بابل، إنما بقي مع البقية الباقية يشهد لإلهه بقوة. أما حزقيال فكان شاباً صغيراً (٢٥ عاماً) حُمل إلى السبي ليكمل رسالة إرميا النبي، حاملاً الصوت الإلهي ليُذكّر الشعب المسبي بسبب سبيهم، مُنادياً بالتوبة والرجوع إلى الله. يبثّ فيهم روح الرجاء، ويكشف لهم عن وعود الله وخطته الخلاصية.</p>
+
+      <!-- كاتب السفر -->
+      <div class="section" id="ezekiel-author">
+        <div class="section-title">أولاً: كاتب السفر</div>
+        <ul class="styled-list">
+          <li>"حزقيال" كلمة عبرية تعني <strong>"الله يقوي"</strong>. لقد دُعي حزقيال لخدمة شعب قاسي الوجوه، صلب الرقبة، لهذا كان محتاجاً إلى قوة الله تسنده في مواجهتهم.</li>
+          <li>وُلد حوالي ٦٢٣ ق.م.، وكان والده بوزي كاهناً من نسل صادوق.</li>
+          <li>أمور أساسية روحية كان لها الأثر في نشأة حزقيال: ترميم الهيكل وإزالة الأصنام على يد يوشيا الملك؛ العثور على الشريعة بعد ميلاده أثناء ترميم الهيكل؛ تأثّره بالأنبياء السابقين له مثل عاموس وهوشع وإشعياء وميخا.</li>
+          <li>تأثّر حزقيال بالأحداث السياسية في عصره: سقوط نينوى، وصعود نبوخذنصر، وأخذ دانيال النبي في المرحلة الأولى للسبي سنة ٦٠٦ ق.م.</li>
+          <li>ترك الكاهن الشاب حزقيال (في الخامسة والعشرين من عمره) أورشليم مسبياً إلى بابل، وأقام مع المسبيين بجوار قناة خابور في تل أبيب.</li>
+          <li>في السنة الخامسة من السبي بسبع سنوات قبل سقوط أورشليم من السبي الثانية، رأى حزقيال لأول مرة أمام الرب رؤيا المركبة الإلهية النارية، انطلاقاً لتسليم حزقيال العمل النبوي في هذا الجو لمدة حوالي <strong>٢٢ عاماً (٥٩٢-٥٧٠ ق.م.)</strong>.</li>
+          <li>أهم الأحداث التي عاصرها النبي أثناء نبواته:
+            <ul>
+              <li>في السنة السادسة للسبي: سمع حزقيال النبي عن ارتباط الملك صدقيا بفرعون مصر. فكتب له بوضوح عن ضرورة الالتزام بالقسم الذي تعهد به.</li>
+              <li>أعلن أن مصير صدقيا سيكون كمصير يهوآحاز الذي أخذه فرعون أسيراً نحو مصر سنة ٦٠٧ ق.م.</li>
+              <li>في السنة العاشرة للسبي صارت أورشليم تحت الحصار المرّ ولمدة سنتين.</li>
+              <li>هنا شمتت البلاد الأممية في شعب الله، فجاءت النبوات تُعلن حكم الله على جماعة الأمم الشامتة بشعبه.</li>
+            </ul>
+          </li>
+          <li>بالرغم من كل هذه الظروف لم يفقد النبي رجاءه. في آخر أيام نبواته فتح الله له رؤيا لأورشليم الجديدة.</li>
+          <li>لم يكن لحزقيال تأثير قوي على معاصريه الذين كانوا يكرهونه ويُبغضون كلماته. وقد ذكر القديس أبيفانيوس القديم أنه قضاء قديم قام بقتله شعبه في بلاد كلدانيين أثناء السبي.</li>
+        </ul>
+      </div>
+
+      <!-- نظرة عامة -->
+      <div class="section" id="ezekiel-overview">
+        <div class="section-title">ثانياً: نظرة عامة على السفر</div>
+        <ul class="styled-list">
+          <li>سجّل لنا حزقيال النبي رؤياه وعظاته النبوية التي نطق بها، وقد جاء كتابه يمثل وحدة واحدة في الكتابة بطريقة منظمة وضعها النبي بنفسه.</li>
+          <li>يُعتبر سفر حزقيال أكثر سفر به تمثيلات ورموز — التمثيل هو التعبير عن حادثة بطريق الاستعارة كأن يشبه نبوخذنصر الكبيرين كبيرين فرع الأرز ويهوياقيم بفرع أرز، ونقله إلى بابل ونقله إلى أرض كنعان.</li>
+          <li>كان حزقيال نفسه رمزاً يقوم بأدوار تمثيلية طويلة أياماً: فترة يقضي من كوارث فينام على جانب واحد ٣٩٠ يوماً ثم ٤٠ يوماً على الجانب الآخر، يأكل الطعام بوزن وبكيل ويشرب بكيل، أحياناً يقص شعر رأسه ولحيته ليحرق الثلث ويضرب الثلث بالسيف ثم يذري الثلث في الهواء. أحياناً يقطع صمته لينشد على آلة موسيقية. في موت زوجته المحبوبة له لا يذرف دمعة.</li>
+          <li>أكثر من أي نبي آخر كان حزقيال يُعطي استجابة للمشورة التي يتلقاها من "البيت المتمرد".</li>
+          <li>في هذا السفر أوضح النبي "التوبة" كطريق لاستمالة مراحم الله (حز ١٨: ٢١-٢٢).</li>
+          <li>كان البعض يشعر أنهم يُعاقبون ظلماً بسبب خطايا آبائهم وأنهم الضحايا البريئة لمسئولية الأمة اليهودية. لهذا كشف النبي أن كل نفس مسئولة عن خطاياها الشخصية لا عن خطايا الآخرين.</li>
+          <li>في الوقت الذي كان فيه السبي يشعر بأنه كان مؤقتاً أمر الله لتدمير الهيكل وأنه لا يريد المجيء إلى أورشليم. جاء السفر يُعلن عن إمكانية الله لإقامة القلب الجديد والروح الجديد لأولاده.</li>
+          <li>إذ أعطاهم هذا الرجاء دخل بهم إلى العصر المسياني، حيث يتقدم السيد المسيح الجديد كداود الذي يملك عوض الملوك الأشرار ويرد الكل إلى روح واحد. انطلق السفر إلى هيكل جديد مغاير للهيكل القديم الذي اعتاد النبي أن يراه في صباه.</li>
+          <li>تنبأ عن بعض الأمم التي كانت قد شمتت في شعب الله أثناء السبي مثل آدوم وموآب والفلسطينيين وصور وصيدا والفلسطينيين وفرعون مصر إلخ.</li>
+          <li>حوى السفر نبوات تخص انقضاء الدهر، والعصر السابق لنهاية العالم.</li>
+        </ul>
+      </div>
+
+      <!-- أقسام السفر -->
+      <div class="section" id="ezekiel-parts">
+        <div class="section-title">ثالثاً: أقسام السفر</div>
+        <p>ينقسم السفر إلى ستة أقسام رئيسية:</p>
+
+        <div class="book-parts">
+          <div class="book-part">
+            <div class="part-label">القسم الأول</div>
+            <div class="part-name">دعوة حزقيال</div>
+            <div class="part-ref">ص ١ – ص ٣</div>
+          </div>
+          <div class="book-part">
+            <div class="part-label">القسم الثاني</div>
+            <div class="part-name">تهديدات قبل سقوط أورشليم</div>
+            <div class="part-ref">ص ٤ – ص ١٢</div>
+          </div>
+          <div class="book-part">
+            <div class="part-label">القسم الثالث</div>
+            <div class="part-name">خطايا إسرائيل ويهوذا</div>
+            <div class="part-ref">ص ١٣ – ص ٢٤</div>
+          </div>
+          <div class="book-part">
+            <div class="part-label">القسم الرابع</div>
+            <div class="part-name">نبوات ضد الأمم لتأديبهم</div>
+            <div class="part-ref">ص ٢٥ – ص ٣٢</div>
+          </div>
+          <div class="book-part">
+            <div class="part-label">القسم الخامس</div>
+            <div class="part-name">نبوات عن الرجوع من السبي</div>
+            <div class="part-ref">ص ٣٣ – ص ٣٩</div>
+          </div>
+          <div class="book-part">
+            <div class="part-label">القسم السادس</div>
+            <div class="part-name">إصلاح الهيكل وأورشليم</div>
+            <div class="part-ref">ص ٤٠ – ص ٤٨</div>
+          </div>
+        </div>
+
+        <div class="subsection-title">تفصيل محتويات الأقسام</div>
+
+        <div class="sub-subsection">القسم الأول: دعوة حزقيال (ص ١-٣)</div>
+        <p>دعوة حزقيال للعمل النبوي بعد ظهور المركبة النارية، ثم استلامه كلمة الله كدرج فيُشبع جوفه فيجد حلاوة.</p>
+
+        <div class="sub-subsection">القسم الثاني: تهديدات قبل سقوط أورشليم (ص ٤-١٢)</div>
+        <p><strong>الحلقة الأولى من التهديدات (ص ٤-٥):</strong> نبوات خلال أعمال وتصرفات رمزية (اللبنة المرسومة، النوم على جانب واحد، الأكل والشرب بوزن وبكيل، حلق شعر رأسه ولحيته).</p>
+        <p>(ص ٦-٧) الحديث بوضوح عن ثمرة خطايا يهوذا.</p>
+        <p>(ص ٨-١١) انتقاله من بابل إلى أورشليم بالروح ليرى الرب الرجاسات التي دخلت بيت الرب، فتحرق المدينة بالنار، ويُفارق الرب بيته، معطياً وعداً بالعودة والروح الجديد والقلب الجديد.</p>
+        <p><strong>الحلقة الثانية من التهديدات (ص ١٢):</strong> نبوات رمزية أخرى عن سقوط أورشليم والسبي مع الإشارة إلى مصير صدقيا الملك.</p>
+
+        <div class="sub-subsection">القسم الثالث: خطايا إسرائيل ويهوذا (ص ١٣-٢٤)</div>
+        <ul class="styled-list">
+          <li>(ص ١٣) تأكيد تحقيق النبوة ونبذ الأنبياء الكذبة</li>
+          <li>(ص ١٤) المسئولية الشخصية عن أخطاء الإنسان</li>
+          <li>(ص ١٥) إسرائيل وقد صارت كرمة بلا ثمر، كعود الكرم لا يصلح إلا للنار</li>
+          <li>(ص ١٦) تشبيه شعبه بالفتاة المهانة المتروكة يخطبها الرب لنفسه ويُجمّلها فتعود وتزني وتعود وراءه</li>
+          <li>(ص ١٧) مسلك يهوذا، خيانته لملك بابل فيلتجئ إلى مصر</li>
+          <li>(ص ١٨) مسئولية الإنسان الشخصية عن تصرفاته</li>
+          <li>(ص ١٩) مرثاة على رؤساء إسرائيل</li>
+          <li>(ص ٢٠-٢٤) على شكل شعر منظوم تفضح خطايا إسرائيل ويهوذا وإما خلال الرموز (صانع المعادن الذي يحرق المعدن بالنار لينقيه من المواد الغريبة، مثل الأختين، موت زوجته)</li>
+        </ul>
+
+        <div class="sub-subsection">القسم الرابع: نبوات ضد الأمم (ص ٢٥-٣٢)</div>
+        <p>(ص ٢٥-٣٢) رؤى ضد عمون وموآب والفلسطينيين وآدوم ومصر وصور ومصر لأنها شمتت في شعب الله في ذلك الحين.</p>
+
+        <div class="sub-subsection">القسم الخامس: نبوات عن الرجوع من السبي (ص ٣٣-٣٩)</div>
+        <p>(ص ٣٣-٣٩) يتحدث عن استلامه رعاية شعبه (٣٤) وإعادة بناء المدن (٣٤) وإقامتهم من الموت (٣٧) ووهبهم روح الوحدة (٣٧)، وهلاك جوج وجيشه كعلامة نصرة الله على الأوثان (٣٨-٣٩).</p>
+
+        <div class="sub-subsection">القسم السادس: إصلاح الهيكل وأورشليم (ص ٤٠-٤٨)</div>
+        <p>(ص ٤٠-٤٨) الهيكل الجديد والأرض الجديدة والنهر العظيم الذي يتعمد فيه كل قادمين إليه.</p>
+      </div>
+
+      <!-- المحاور الأساسية -->
+      <div class="section">
+        <div class="section-title">رابعاً: المحاور الأساسية للسفر</div>
+
+        <div class="key-point"><strong>الكلمة المحورية للسفر:</strong> عودة إسرائيل — إن كان السفر كُتب في أرض السبي وفي ظروف صعبة إلا أنه يُعطي لنا رجاء بالعودة من السبي والقيامة ويظهر لنا الهيكل السماوي وأورشليم الجديدة.</div>
+
+        <div class="verse-box">
+          «وَآخُذُكُمْ مِنْ بَيْنِ الأُمَمِ وَأَجْمَعُكُمْ مِنْ جَمِيعِ الأَرَاضِي وَآتِي بِكُمْ إِلَى أَرْضِكُمْ. وَأَرُشُّ عَلَيْكُمْ مَاءً طَاهِراً فَتَطْهُرُونَ. مِنْ كُلِّ نَجَاسَاتِكُمْ وَمِنْ كُلِّ أَصْنَامِكُمْ أُطَهِّرُكُمْ. وَأُعْطِيكُمْ قَلْباً جَدِيداً، وَأَجْعَلُ رُوحاً جَدِيداً فِي دَاخِلِكُمْ، وَأَنْزِعُ قَلْبَ الْحَجَرِ مِنْ لَحْمِكُمْ وَأُعْطِيكُمْ قَلْبَ لَحْمٍ»
+          <div class="verse-ref">(حزقيال ٣٦: ٢٤-٢٦)</div>
+        </div>
+
+        <div class="verse-box">
+          «هَكَذَا قَالَ السَّيِّدُ الرَّبُّ: فِي يَوْمِ تَطْهِيرِي إِيَّاكُمْ، أُسْكِنُكُمْ فِي الْمُدُنِ، فَتُبْنَى الأَرَاضِي الْخَرِبَةُ. وَتُفْلَحُ الأَرْضُ الْخَرِبَةُ عِوَضاً عَنْ كَوْنِهَا خَرِبَةً أَمَامَ كُلِّ عَابِرٍ. فَيَقُولُونَ: هَذِهِ الأَرْضُ الْخَرِبَةُ صَارَتْ كَجَنَّةِ عَدْنٍ، وَالْمُدُنُ الْخَرِبَةُ وَالْمُهْدَمَةُ وَالْمُنْهَدِمَةُ قَدْ تَحَصَّنَتْ مَعْمُورَةً»
+          <div class="verse-ref">(حزقيال ٣٦: ٣٣-٣٥)</div>
+        </div>
+
+        <div class="key-point"><strong>الأصحاح المحوري:</strong> حزقيال ٣٧ — هذا الإصحاح هو الإصحاح الذي يُظهر الرجاء بالعودة من السبي وعمل الله العجيب مع شعبه، إذ به يُقيمهم من موت الخطية والحالة المتأخرة التي وصلوا إليها.</div>
+      </div>
+
+      <!-- المسيح في حزقيال -->
+      <div class="section" id="ezekiel-christ">
+        <div class="section-title">خامساً: المسيح في سفر حزقيال</div>
+        <p>يُقدم لنا هذا السفر السيد المسيح في صور عديدة:</p>
+        <div class="cards">
+          <div class="card">
+            <div class="card-title">١. الكرمة (حز ١٧: ٢٢-٢٤)</div>
+            <p>صورة رمزية لمجيء المسيح الذي يُغرس في جبل عالٍ ليتحول إلى شجرة عظيمة تُظلل كل الطيور.</p>
+          </div>
+          <div class="card">
+            <div class="card-title">٢. الملك الذي يحكم (حز ٢١: ٢٦-٢٧)</div>
+            <p>«ارفع العمامة. انزع التاج... هذا أيضاً لا يكون! حتى يأتي الذي له الحكم فأُعطيه إياه.»</p>
+          </div>
+          <div class="card">
+            <div class="card-title">٣. الراعي الصالح (حز ٣٤: ١١-٣١)</div>
+            <p>الله يُعلن نفسه الراعي الحقيقي الذي يبحث عن ضأنه ويجمعهم من كل الأمم.</p>
+          </div>
+          <div class="card">
+            <div class="card-title">٤. ميلاده من بتول (حز ٤٤: ٢)</div>
+            <p>«فَقَالَ لِيَ الرَّبُّ: هَذَا الْبَابُ يَكُونُ مُغْلَقاً، لاَ يُفْتَحُ وَلاَ يَدْخُلُ مِنْهُ إِنْسَانٌ، لأَنَّ الرَّبَّ إِلَهَ إِسْرَائِيلَ دَخَلَ مِنْهُ فَيَكُونُ مُغْلَقاً.»</p>
+          </div>
+          <div class="card">
+            <div class="card-title">٥. مجدد طبيعتنا (حز ٣٦: ٢٥-٢٧)</div>
+            <p>«وَأَرُشُّ عَلَيْكُمْ مَاءً طَاهِراً فَتَطْهُرُونَ... وَأُعْطِيكُمْ قَلْباً جَدِيداً وَأَجْعَلُ رُوحاً جَدِيداً فِي دَاخِلِكُمْ... وَأَجْعَلُ رُوحِي فِي دَاخِلِكُمْ»</p>
+          </div>
+          <div class="card">
+            <div class="card-title">٦. واهب القيامة (حز ٣٧)</div>
+            <p>رؤيا العظام الجافة التي تحيا بروح الله — رمز قيامة المسيح وعطيته للمؤمنين.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════
+       CHAPTER 6: سفر دانيال
+  ══════════════════════════════════════════════ -->
+  <section class="chapter ch-6" id="daniel">
+    <div class="chapter-header">
+      <div class="chapter-number">الفصل السادس</div>
+      <h2 class="chapter-title">سفر دانيال</h2>
+      <p class="chapter-subtitle">الكلمة المحورية: خطة الله لشعبه</p>
+      <div class="chapter-stripe"></div>
+    </div>
+
+    <div class="chapter-body">
+      <p>كان دانيال النبي معاصراً لحزقيال النبي وأصغر منه سناً. قدّم لنا حزقيال أورشليم بهيكلها، هذه التي قد صارت خراباً بسبب الفساد، وفي نفس الوقت رأى بروح النبوة ليس فقط العودة من السبي، وإنما إقامة هيكل جديد مجيد، هو هيكل العهد الجديد. وأما دانيال فقدّم لنا لا العودة من السبي فحسب، وإنما اللقاء مع المحرر الحقيقي السيد المسيح الذي حررنا من سبي الخطية.</p>
+      <p>يكشف لنا هذا السفر أن الله هو ضابط التاريخ كله، يعمل لحساب بنيان مؤمنيه المخلصين أينما وُجدوا. ومن ناحية أخرى يكشف لنا أن الله يتمجد في القلة القليلة جداً المُخلَّصة — هو سندهم في تقديس حياتهم، وهو سور نار يحميهم، والمدبّر لخلاصهم.</p>
+      <p>سفر دانيال هو سفر الصداقة الإلهية القادرة وحدها أن ترفع قلب المؤمن إلى الحياة السماوية الفائقة، حتى وإن عاش في أرض الغربة كمسبي.</p>
+
+      <!-- كاتب السفر -->
+      <div class="section" id="daniel-author">
+        <div class="section-title">أولاً: كاتب السفر</div>
+        <ul class="styled-list">
+          <li>كاتب السفر هو دانيال النبي. وُلد غالباً في أورشليم وسُبي إلى بابل وهو صبي صغير سنة ٦٠٦ ق.م.</li>
+          <li>وُلد في أورشليم وسُبي إلى بابل وهو شاب (دا ١: ٣). تعلّم الكلدانية مع الثلاثة فتية حنانيا وميشائيل وعزريا. يرى البعض أنه عاش حوالي ٨٤ عاماً (٦١٨ – ٥٣٤ ق.م.).</li>
+          <li>هو نبي انشغل بالإدارة، لكنه عرف كيف لا يمزج بينها وبين عمله الروحي النبوي — لم يفقده مركزه الإداري نظرته السماوية واهتمامه بخلاص نفسه وخلاص شعبه.</li>
+          <li>خدم شعبه بروح القداسة والاتضاع، مع الحب لكل الشعوب. سندهم في أرض السبي حيث نال نعمة في أعين الملوك.</li>
+          <li>هو أب التاريخ الأممي — سجّل لنا نبوات دقيقة عن الممالك التي تتعاقب خلال خطة الله. سفر دانيال هو السفر الوحيد في العهد القديم الذي تنبأ بالتفصيل عن ملوك وممالك، حدّد بعضها بالاسم مثل فارس واليونان.</li>
+          <li>هو النبي الذي حدّد أزمنة لأحداث الخلاص ونهاية العالم. لقّبه السيد المسيح بـ"دانيال النبي" (مت ٢٤: ١٥). بلغت نبواته حوالي الستين فكان سفر دانيال أكثر أسفار العهد القديم قراءة ودراسة في الكنيسة المسيحية.</li>
+          <li>أشار إليه معاصره حزقيال مع نوح وأيوب كأتقى رجال الله (حز ١٤: ١٣-١٨).</li>
+          <li>يُعتبر دانيال رجل الحكمة. وهب عطية تفسير الأحلام بروح الله. كما يقول الملك الوثني: «إني أعلم أن فيك روح الآلهة القدوسين ولا يعسر عليك سر» (دا ٨: ٩).</li>
+          <li>يذكر المؤرخ اليهودي يوسيفوس أن دانيال كان حاذقاً في المعمار، وأنه هو الذي صمّم مبنى برج شوشن المشهور في فارس.</li>
+          <li>عُيِّد دانيال بواسطة الملاك "الرجل المحبوب" ثلاث مرات (دا ٩: ٢٣؛ ١٠: ١١، ١٩).</li>
+          <li>معنى اسم دانيال: <strong>"الله يدين أو الله يقضي"</strong> — يعالج هذا السفر موضوع "إدانة الله لشر الوثنية".</li>
+        </ul>
+      </div>
+
+      <!-- نظرة عامة -->
+      <div class="section" id="daniel-overview">
+        <div class="section-title">ثانياً: نظرة عامة على السفر</div>
+        <ul class="styled-list">
+          <li>هذا السفر هو إعلان عن قوة الله وحكمته في ضبط العالم حتى نهاية الأزمنة لتحقيق خطة إلهية. قدّم لنا قدرة الله الفائقة في قيادة كل قوى الطبيعة وتاريخ الشعوب وقدرات الملوك لتحقيق خطة إلهية لخلاص شعبه ومؤمنيه. لذلك تكررت كلمة "مملكة" <strong>٤٥ مرة</strong> في هذا السفر.</li>
+          <li><strong>اللغة:</strong> استخدم سفر دانيال لغتين — الآرامية (اللغة التي كان يستخدمها البابليون بكونها لغة دولية)، والعبرية (التي كان يستخدمها اليهود). استخدم دانيال الآرامية حين يوجه حديثه إلى البابليين. وحين يوجه الحديث إلى اليهود يستخدم العبرية.</li>
+          <li>الله هو سيد التاريخ وملك الكون. سجّل لنا السفر اعتراف ملوك وثنيين عظماء لسلطان الله على كل البشر:
+            <ul>
+              <li>ملك السماء (دا ٢: ٣٥)</li>
+              <li>إله الآلهة (دا ٢: ٣٥؛ ١١: ٣٦)</li>
+              <li>رب الملوك (دا ٢: ٣٥)</li>
+              <li>يعزل ملوكاً ويُقيمهم (دا ٢: ١٤)</li>
+              <li>رئيس الجيش الخفي (دا ٢: ١١)</li>
+              <li>سلطانه إلى جيل فجيل (دا ٢: ٣٣)</li>
+              <li>معلن الأسرار (دا ٢: ٣٥)</li>
+              <li>واهب الحكمة والمعرفة (دا ٢: ١٤)</li>
+              <li>حافظ العهد (دا ٩: ٨)</li>
+            </ul>
+          </li>
+          <li>مقابل هذا يُعلن السفر ضعف الآلهة الوثنية وفشلها:
+            <ul>
+              <li>عجزت عن كشف الحلم للمجوس والسحرة (دا ٢)</li>
+              <li>عجزت عن حرق الثلاثة فتية في أتون النار (دا ٣)</li>
+              <li>عجزت عن إنقاذ نبوخذنصر من طرده ليعيش كحيوان البرية (دا ٤)</li>
+              <li>عجزت عن إثارة الأسود الجائعة لالتهام دانيال النبي (دا ٦)</li>
+            </ul>
+          </li>
+          <li>تحدّث هذا السفر عن مجيء السيد المسيح، محدداً موعداً لميلاده وأيضاً لصلبه، كما تحدث عن مجيئه الثاني وما يسبقه من ضيقة عظيمة. يقول القديس جيروم: «أود أن أؤكد في مقدمتي هذه الحقيقة، وهي أنه ليس من الأنبياء من تحدث بخصوص المسيح بوضوح كما فعل دانيال».</li>
+        </ul>
+
+        <div class="subsection-title">ما يتمتع به رجال الله المطيعون لوصيته</div>
+        <div class="cards">
+          <div class="card">
+            <div class="card-title">أ. النجاح في العالم</div>
+            <p>(دا ١: ٩، ١٧؛ ٢: ١٩-٢٤) — أعطى الله دانيال نعمة ورحمة عند رئيس الخصيان. وفي فك أمر الحكمة أعلمهم وسألهم الملك فوجدهم عشرة أضعاف فوق كل السحرة.</p>
+          </div>
+          <div class="card">
+            <div class="card-title">ب. معرفة الأسرار الإلهية</div>
+            <p>(دا ٢: ١٩، ٢٢، ٣٥) — «حِينَئِذٍ لِدَانِيآلَ انْكَشَفَ السِّرُّ فِي رُؤْيَا اللَّيْلِ. فَبَارَكَ دَانِيآلُ إِلَهَ السَّمَاءِ».</p>
+          </div>
+          <div class="card">
+            <div class="card-title">ج. التعزية بحضرة الله وسط الضيق</div>
+            <p>(دا ٣: ٢٥) — «هَا أَنَا نَاظِرٌ أَرْبَعَةَ رِجَالٍ حُلَّيْنَ يَمْشُونَ فِي وَسَطِ النَّارِ، وَلاَ أَذًى فِيهِمْ. وَمَنْظَرُ الرَّابِعِ شَبِيهٌ بِابْنِ الآلِهَةِ».</p>
+          </div>
+          <div class="card">
+            <div class="card-title">د. الشهادة ضد الشر</div>
+            <p>(دا ٢: ٣٥-٣٧) — دانيال يُعلن الحق أمام الملك الوثني دون خوف أو تردد.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- أقسام السفر -->
+      <div class="section" id="daniel-parts">
+        <div class="section-title">ثالثاً: أقسام السفر</div>
+        <div class="grid-2">
+          <div class="col-box">
+            <h4>القسم الأول: التاريخي (دا ١-٦)</h4>
+            <ul>
+              <li>ص ١: دانيال يذهب للسبي</li>
+              <li>ص ٢: دانيال يفسر للملك حلم التمثال</li>
+              <li>ص ٣: الفتية الثلاثة في أتون النار</li>
+              <li>ص ٤: دانيال يفسر للملك حلم تأديبه</li>
+              <li>ص ٥: دانيال يفسر للملك بيلشاصر (رؤيا الكتابة على الحائط)</li>
+              <li>ص ٦: دانيال في جبّ الأسود</li>
+            </ul>
+          </div>
+          <div class="col-box">
+            <h4>القسم الثاني: النبوي الرؤيوي (دا ٧-١٢)</h4>
+            <ul>
+              <li>ص ٧: رؤيا الأربعة حيوانات</li>
+              <li>ص ٨: رؤيا الكبش والتيس</li>
+              <li>ص ٩: صلاة عميقة ورؤيا مسح قدوس القدوسين</li>
+              <li>ص ١٠-١٢: الرؤيا الأخيرة</li>
+            </ul>
+          </div>
+        </div>
+        <div class="info-box">
+          <div class="info-label">تكملة دانيال (الترجمة السبعينية)</div>
+          <ul class="styled-list">
+            <li>ص ٣: نص تسبحة الفتية الثلاثة وهم في أتون النار</li>
+            <li>ص ١٣: قصة سوسنة العفيفة</li>
+            <li>ص ١٤: دانيال وكهنة الصنم بال (البعل)</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- المحاور الأساسية -->
+      <div class="section" id="daniel-key">
+        <div class="section-title">رابعاً: المحاور الأساسية للسفر</div>
+
+        <div class="key-point"><strong>الكلمة المحورية للسفر:</strong> خطة الله لشعبه — يُقدّم لنا قدرة الله الفائقة في قيادة كل قوى الطبيعة وتاريخ الشعوب وقدرات الملوك لتحقيق خطة إلهية لخلاص شعبه ومؤمنيه.</div>
+
+        <div class="verse-box">
+          «أَجَابَ دَانِيآلُ وَقَالَ: لِيَكُنِ اسْمُ اللهِ مُبَارَكاً مِنَ الأَزَلِ وَإِلَى الأَبَدِ، لأَنَّ لَهُ الْحِكْمَةَ وَالْجَبَرُوتَ. وَهُوَ يُغَيِّرُ الأَوْقَاتَ وَالأَزْمِنَةَ. يَعْزِلُ مُلُوكاً وَيُقِيمُ مُلُوكاً. يُعْطِي الْحُكَمَاءَ حِكْمَةً وَالْعَارِفِينَ فَهْماً. هُوَ يَكْشِفُ الْعَمِيقَاتِ وَالْمُسْتَتِرَاتِ. يَعْلَمُ مَا فِي الظُّلْمَةِ وَالنُّورُ عِنْدَهُ يَسْكُنُ»
+          <div class="verse-ref">(دانيال ٢: ٢٠-٢٢)</div>
+        </div>
+
+        <div class="verse-box">
+          «وَفِي أَيَّامِ هَؤُلاَءِ الْمُلُوكِ يُقِيمُ إِلَهُ السَّمَاوَاتِ مَمْلَكَةً لَنْ تَنْقَرِضَ أَبَداً، وَمَلِكُهَا لاَ يُتْرَكُ لِشَعْبٍ آخَرَ. تَسْحَقُ وَتُفْنِي كُلَّ هَذِهِ الْمَمَالِكِ وَهِيَ تَثْبُتُ إِلَى الأَبَدِ»
+          <div class="verse-ref">(دانيال ٢: ٤٤)</div>
+        </div>
+
+        <div class="key-point"><strong>الأصحاح المحوري:</strong> دانيال ٩ — يحتوي على رؤيا مسح قدوس القدوسين وهي نبوة عن مجيء المسيح المخلص، كما يحتوي على صلاة عميقة.</div>
+      </div>
+
+      <!-- المسيح في دانيال -->
+      <div class="section" id="daniel-christ">
+        <div class="section-title">خامساً: المسيح في سفر دانيال</div>
+
+        <div class="subsection-title">١. الحجر الذي قُطع بغير يد (دا ٢: ٣٤-٣٥)</div>
+        <div class="verse-box">
+          «كُنْتَ تَنْظُرُ حَتَّى قُطِعَ حَجَرٌ بِغَيْرِ يَدَيْنِ فَضَرَبَ التِّمْثَالَ عَلَى قَدَمَيْهِ اللَّتَيْنِ مِنْ حَدِيدٍ وَخَزَفٍ فَسَحَقَهُمَا. فَانْسَحَقَ حِينَئِذٍ الْحَدِيدُ وَالْخَزَفُ وَالنُّحَاسُ وَالْفِضَّةُ وَالذَّهَبُ مَعاً وَصَارَتْ كَعُصَافَةِ الْبَيْدَرِ فِي الصَّيْفِ... أَمَّا الْحَجَرُ الَّذِي ضَرَبَ التِّمْثَالَ فَصَارَ جَبَلاً كَبِيراً وَمَلأَ الأَرْضَ كُلَّهَا»
+        </div>
+
+        <div class="subsection-title">٢. ابن الإنسان (دا ٧: ١٣-١٤)</div>
+        <div class="verse-box">
+          «كُنْتُ أَرَى فِي رُؤَى اللَّيْلِ وَإِذَا مَعَ سُحُبِ السَّمَاءِ مِثْلُ ابْنِ إِنْسَانٍ أَتَى وَجَاءَ إِلَى الْقَدِيمِ الأَيَّامِ، فَقَرَّبُوهُ قُدَّامَهُ. فَأُعْطِيَ سُلْطَاناً وَمَجْداً وَمَلَكُوتاً لِتَتَعَبَّدَ لَهُ كُلُّ الشُّعُوبِ وَالأُمَمِ وَالأَلْسِنَةِ. سُلْطَانُهُ سُلْطَانٌ أَبَدِيٌّ مَا لَنْ يَزُولَ وَمَلَكُوتُهُ مَا لاَ يَنْقَرِضُ»
+        </div>
+
+        <div class="subsection-title">٣. المسيح الرئيس (دا ٩: ٢٥-٢٦)</div>
+        <div class="verse-box">
+          «فَاعْلَمْ وَافْهَمْ أَنَّهُ مِنْ خُرُوجِ الأَمْرِ لِتَجْدِيدِ أُورُشَلِيمَ وَبِنَائِهَا إِلَى الْمَسِيحِ الرَّئِيسِ سَبْعَةُ أَسَابِيعٍ وَاثْنَانِ وَسِتُّونَ أُسْبُوعاً، وَيَعُودُ يُبْنَى سُوقٌ وَخَلِيجٌ فِي ضِيقَةِ الأَزْمِنَةِ. وَبَعْدَ الاثْنَيْنِ وَالسِّتِّينَ أُسْبُوعاً يُقْطَعُ الْمَسِيحُ وَلَيْسَ لَهُ»
+        </div>
+
+        <div class="subsection-title">٤. قدوس القدوسين (دا ٩: ٢٤)</div>
+        <div class="verse-box">
+          «سَبْعُونَ أُسْبُوعاً قُضِيَتْ عَلَى شَعْبِكَ وَعَلَى مَدِينَتِكَ الْمُقَدَّسَةِ لِتَكْمِيلِ الْمَعْصِيَةِ وَإِتْمَامِ الْخَطَايَا، وَلِلتَّكْفِيرِ عَنِ الإِثْمِ، وَلِيُؤْتَى بِالْبِرِّ الأَبَدِيِّ، وَلِخَتْمِ الرُّؤْيَا وَالنُّبُوَّةِ، وَلِمَسْحِ قُدُّوسِ الْقُدُّوسِينَ»
+        </div>
+
+        <div class="subsection-title">تحديد زمن ميلاد المسيح (دا ٩: ٢٥)</div>
+        <div class="info-box">
+          <div class="info-label">الحساب التاريخي لميلاد المسيح</div>
+          <ul class="styled-list">
+            <li>صدر الأمر بتجديد أورشليم في السنة السابعة لملك أرتحشستا الملك، وحسب التاريخ المدني — مَلَك سنة ٤٦٤ ق.م.</li>
+            <li>إذن صدر الأمر سنة <strong>٤٥٧ ق.م.</strong></li>
+            <li>جاءت النبوة أنه سيُمسح بعد <strong>٦٢ أسبوع سنين</strong> = ٦٢ × ٧ = <strong>٤٣٤ سنة</strong></li>
+            <li>إذن سيكون مسح قدوس القديسين سنة: ٤٥٧ ق.م. + ٤٣٤ سنة = <strong>السنة ٣٣ م.</strong></li>
+            <li>ومعروف أن المسيح وُلد سنة ٥ ق.م. وبهذا يكون سن المسيح وقتها <strong>٣٨ سنة</strong> كما قال معلمنا لوقا في إنجيله: «وَلَمَّا ابْتَدَأَ يَسُوعُ كَانَ لَهُ نَحْوُ ثَلاَثِينَ سَنَةً» (لو ٣: ٢٣)</li>
+          </ul>
+        </div>
+
+        <div class="subsection-title">٥. المسيا (دا ١٠: ٥-٩)</div>
+        <div class="verse-box">
+          «فَرَفَعْتُ عَيْنَيَّ وَنَظَرْتُ فَإِذَا رَجُلٌ لَبِسَ كَتَّاناً وَحِقْوَاهُ مُنْطَقَتَانِ بِذَهَبِ أُوفَازٍ. وَجِسْمُهُ كَالزَّبَرْجَدِ وَوَجْهُهُ كَمَنْظَرِ الْبَرْقِ وَعَيْنَاهُ كَمَصَابِيحِ نَارٍ وَذِرَاعَاهُ وَمَوَاطِئُهُ كَعَيْنِ النُّحَاسِ الصَّقِيلِ وَصَوْتُ كَلاَمِهِ كَصَوْتِ الْجُمُوعِ»
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <div style="padding: 3rem 4rem; border-top: 1px solid var(--border); background: var(--surface); text-align: center;">
+    <p style="color: var(--text-muted); font-size: 0.85rem; font-family: 'Amiri', serif; line-height: 2;">
+      الكلية الإكليريكية القبطية الأرثوذكسية بالإسكندرية<br>
+      <span style="font-size: 0.78rem;">دراسة العهد القديم — الأسفار النبوية</span>
+    </p>
+  </div>
+
+</main>
+<script>
+  const sidebar = document.getElementById('sidebar');
+  const overlay = document.getElementById('sidebarOverlay');
+  const hamburger = document.getElementById('hamburgerBtn');
+  const closeBtn = document.getElementById('sidebarClose');
+
+  function openSidebar() {
+    sidebar.classList.add('open');
+    overlay.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeSidebar() {
+    sidebar.classList.remove('open');
+    overlay.classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  function closeSidebarOnMobile() {
+    if (window.innerWidth <= 768) closeSidebar();
+  }
+
+  hamburger.addEventListener('click', openSidebar);
+  closeBtn.addEventListener('click', closeSidebar);
+  overlay.addEventListener('click', closeSidebar);
+
+  function toggleSection(header) {
+    const section = header.parentElement;
+    const isOpen = section.classList.contains('open');
+    // Close all sections
+    document.querySelectorAll('.nav-section').forEach(s => s.classList.remove('open'));
+    // Open clicked one if it was closed
+    if (!isOpen) section.classList.add('open');
+  }
+
+  // Highlight active section on scroll
+  const sections = document.querySelectorAll('[id]');
+  const navLinks = document.querySelectorAll('.nav-link');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(link => link.style.color = '');
+        const activeLink = document.querySelector(`.nav-link[href="#${entry.target.id}"]`);
+        if (activeLink) {
+          activeLink.style.color = 'var(--gold-light)';
+          // Auto-open its section
+          const parentSection = activeLink.closest('.nav-section');
+          if (parentSection && !parentSection.classList.contains('open')) {
+            document.querySelectorAll('.nav-section').forEach(s => s.classList.remove('open'));
+            parentSection.classList.add('open');
+          }
+        }
+      }
+    });
+  }, { rootMargin: '-20% 0px -60% 0px' });
+
+  sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
